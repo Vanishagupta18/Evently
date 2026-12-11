@@ -1,0 +1,2 @@
+# Used by Prisma Migrate. Keep in version control.
+provider = "postgresql"
