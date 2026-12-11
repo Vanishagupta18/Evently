@@ -1,8 +1,15 @@
 import 'dotenv/config';
 import { createApp } from './app.js';
+import { loadConfig } from './config.js';
+import { createDb } from './db/client.js';
 
-const port = Number(process.env.PORT ?? 4000);
+const config = loadConfig();
 
-createApp().listen(port, () => {
-  console.log(`Evently API listening on http://localhost:${port}`);
+createApp({
+  db: createDb(config.DATABASE_URL),
+  jwtSecret: config.JWT_SECRET,
+  tokenTtlSeconds: config.JWT_TTL_SECONDS,
+  corsOrigin: config.CORS_ORIGIN,
+}).listen(config.PORT, () => {
+  console.log(`Evently API listening on http://localhost:${config.PORT}`);
 });
