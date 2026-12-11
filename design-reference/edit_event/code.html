@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Event — Evently Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#253C35',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#354D43',
+        'secondary': '#354D43',
+        'on-secondary': '#FFFFFF',
+        'accent': '#D9A66C',
+        'on-accent': '#252923',
+        'background': '#F7F6F1',
+        'on-background': '#252923',
+        'surface': '#FFFFFF',
+        'on-surface': '#252923',
+        'surface-muted': '#EFEEE7',
+        'on-surface-muted': '#252923',
+        'text-secondary': '#77766E',
+        'border': '#E7E4DC',
+        'border-strong': '#C7C7C2',
+        'success': '#47785C',
+        'on-success': '#FFFFFF',
+        'success-container': '#EAF2ED',
+        'on-success-container': '#253C35',
+        'error': '#B6534B',
+        'on-error': '#FFFFFF',
+        'error-container': '#F9ECEB',
+        'on-error-container': '#7A2E28',
+        'warning': '#C28B43',
+        'on-warning': '#252923',
+        'warning-container': '#FAF2E6',
+        'on-warning-container': '#5C3D14',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-editorial': ['34px', { lineHeight: '42px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-editorial-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Playfair+Display:ital,wght@0,500..700;1,500..700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar -->
+    <aside class="hidden lg:flex flex-col justify-between w-[240px] shrink-0 bg-surface border-r border-border min-h-[1024px] p-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-xl">
+        <div class="flex items-center justify-between px-sm pt-xs">
+          <a href="../admin-overview/AdminOverview.html" class="flex items-center gap-sm text-primary">
+            <span class="w-[26px] h-[26px] rounded bg-primary text-on-primary flex items-center justify-center font-display text-title-md">E</span>
+            <span class="font-display text-headline-md text-primary tracking-tight">Evently</span>
+          </a>
+          <span class="px-xs py-[2px] rounded-sm bg-surface-muted text-on-surface-muted font-label text-label-sm">Admin</span>
+        </div>
+
+        <nav aria-label="Admin navigation" class="flex flex-col gap-xs">
+          <a href="../admin-overview/AdminOverview.html" class="flex items-center gap-sm px-sm py-sm rounded text-text-secondary hover:bg-surface-muted hover:text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="../manage-events/ManageEvents.html" class="flex items-center gap-sm px-sm py-sm rounded bg-primary text-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event</span>
+            <span>Manage Events</span>
+          </a>
+          <a href="../admin-bookings/AdminBookings.html" class="flex items-center gap-sm px-sm py-sm rounded text-text-secondary hover:bg-surface-muted hover:text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">confirmation_number</span>
+            <span>Bookings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-md border-t border-border flex flex-col gap-xs">
+        <a href="../login/Login.html" class="flex items-center gap-sm px-sm py-sm rounded text-text-secondary hover:bg-error-container hover:text-on-error-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-surface border-b border-border h-[64px] px-md lg:px-xl flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <a href="../manage-events/ManageEvents.html" class="inline-flex items-center justify-center w-[36px] h-[36px] rounded border border-border text-on-surface hover:bg-surface-muted" aria-label="Back to Manage Events">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <h1 class="font-headline text-headline-md text-on-surface">Edit Event</h1>
+        </div>
+        <div class="flex items-center gap-sm px-sm py-xs rounded border border-border bg-background">
+          <span class="w-[26px] h-[26px] rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-sm">MS</span>
+          <span class="font-label text-label-lg text-on-surface hidden sm:inline">Marcus Sterling</span>
+        </div>
+      </header>
+
+      <main class="flex-1 p-md lg:p-xl max-w-[920px] w-full">
+        <form id="edit-event-form" class="bg-surface border border-border rounded-lg p-lg md:p-xl flex flex-col gap-lg" novalidate>
+          <div class="border-b border-border pb-md flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+            <div>
+              <h2 class="font-headline text-title-md text-on-surface">Candlelight String Quartet: Autumn Suites</h2>
+              <p class="text-body-sm text-text-secondary mt-xs">Update event details or seat capacity. Code: EVT-1042</p>
+            </div>
+            <span class="px-sm py-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm w-fit">Published</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-lg text-on-surface">Event Name <span class="text-error">*</span></span>
+              <input type="text" required value="Candlelight String Quartet: Autumn Suites" class="rounded border border-border bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-lg text-on-surface">Unique Event Code <span class="text-error">*</span></span>
+              <input type="text" required value="EVT-1042" class="rounded border border-border bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary tabular-nums">
+            </label>
+
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-lg text-on-surface">Venue <span class="text-error">*</span></span>
+              <input type="text" required value="St. Jude Conservatory, 412 NW Alder St, Portland" class="rounded border border-border bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-lg text-on-surface">Category <span class="text-error">*</span></span>
+              <select required class="rounded border border-border bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="Music &amp; Live Arts" selected>Music &amp; Live Arts</option>
+                <option value="Craft &amp; Workshops">Craft &amp; Workshops</option>
+                <option value="Food &amp; Drink">Food &amp; Drink</option>
+                <option value="Architecture &amp; Design">Architecture &amp; Design</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-lg text-on-surface">Event Date <span class="text-error">*</span></span>
+              <input type="date" required value="2026-10-24" class="rounded border border-border bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary tabular-nums">
+            </label>
+
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-lg text-on-surface">Event Time <span class="text-error">*</span></span>
+              <input type="time" required value="19:30" class="rounded border border-border bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary tabular-nums">
+            </label>
+
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-lg text-on-surface">Ticket Price ($) <span class="text-error">*</span></span>
+              <input type="number" min="0" step="0.01" required value="48.00" class="rounded border border-border bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary tabular-nums">
+            </label>
+
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-lg text-on-surface">Total Available Seats <span class="text-error">*</span></span>
+              <input type="number" min="1" required value="120" class="rounded border border-border bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary tabular-nums">
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface">Event Description <span class="text-error">*</span></span>
+            <textarea rows="4" required class="rounded border border-border bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">Set inside the cedar-lined acoustics of St. Jude Conservatory, the Cascadia String Quartet performs an intimate 75-minute program of Debussy, Caroline Shaw, and Vivaldi illuminated solely by beeswax candlelight.</textarea>
+          </label>
+
+          <div id="edit-success" class="hidden rounded p-md bg-success-container border border-success text-on-success-container text-body-sm flex items-center gap-sm" role="status">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+            <span>Event changes saved successfully.</span>
+          </div>
+
+          <div class="pt-md border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+            <button type="button" id="delete-btn" class="inline-flex items-center justify-center px-md py-sm min-h-[42px] rounded border border-border bg-surface text-error font-label text-label-lg hover:bg-error-container self-start">
+              Delete Event
+            </button>
+            <div class="flex flex-col-reverse sm:flex-row gap-sm">
+              <a href="../manage-events/ManageEvents.html" class="inline-flex items-center justify-center px-lg py-sm min-h-[42px] rounded border border-border bg-surface text-on-surface font-label text-label-lg hover:bg-surface-muted">
+                Cancel
+              </a>
+              <button type="submit" class="inline-flex items-center justify-center px-lg py-sm min-h-[42px] rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover">
+                Save Changes
+              </button>
+            </div>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      document.getElementById('edit-event-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('edit-success').classList.remove('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

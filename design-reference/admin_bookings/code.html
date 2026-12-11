@@ -1,0 +1,255 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bookings — Evently Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#253C35',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#354D43',
+        'secondary': '#354D43',
+        'on-secondary': '#FFFFFF',
+        'accent': '#D9A66C',
+        'on-accent': '#252923',
+        'background': '#F7F6F1',
+        'on-background': '#252923',
+        'surface': '#FFFFFF',
+        'on-surface': '#252923',
+        'surface-muted': '#EFEEE7',
+        'on-surface-muted': '#252923',
+        'text-secondary': '#77766E',
+        'border': '#E7E4DC',
+        'border-strong': '#C7C7C2',
+        'success': '#47785C',
+        'on-success': '#FFFFFF',
+        'success-container': '#EAF2ED',
+        'on-success-container': '#253C35',
+        'error': '#B6534B',
+        'on-error': '#FFFFFF',
+        'error-container': '#F9ECEB',
+        'on-error-container': '#7A2E28',
+        'warning': '#C28B43',
+        'on-warning': '#252923',
+        'warning-container': '#FAF2E6',
+        'on-warning-container': '#5C3D14',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-editorial': ['34px', { lineHeight: '42px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-editorial-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Playfair+Display:ital,wght@0,500..700;1,500..700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="drawer-backdrop" class="hidden fixed inset-0 bg-on-surface/40 z-40 lg:hidden"></div>
+
+    <!-- Left Sidebar -->
+    <aside id="admin-sidebar" class="hidden lg:flex flex-col justify-between w-[240px] shrink-0 bg-surface border-r border-border min-h-[1024px] p-md fixed lg:static inset-y-0 left-0 z-50" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-xl">
+        <div class="flex items-center justify-between px-sm pt-xs">
+          <a href="../admin-overview/AdminOverview.html" class="flex items-center gap-sm text-primary">
+            <span class="w-[26px] h-[26px] rounded bg-primary text-on-primary flex items-center justify-center font-display text-title-md">E</span>
+            <span class="font-display text-headline-md text-primary tracking-tight">Evently</span>
+          </a>
+          <span class="px-xs py-[2px] rounded-sm bg-surface-muted text-on-surface-muted font-label text-label-sm">Admin</span>
+        </div>
+
+        <nav aria-label="Admin navigation" class="flex flex-col gap-xs">
+          <a href="../admin-overview/AdminOverview.html" class="flex items-center gap-sm px-sm py-sm rounded text-text-secondary hover:bg-surface-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="../manage-events/ManageEvents.html" class="flex items-center gap-sm px-sm py-sm rounded text-text-secondary hover:bg-surface-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event</span>
+            <span>Manage Events</span>
+          </a>
+          <a href="AdminBookings.html" class="flex items-center gap-sm px-sm py-sm rounded bg-primary text-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">confirmation_number</span>
+            <span>Bookings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-md border-t border-border flex flex-col gap-xs">
+        <a href="../event-discovery/EventDiscovery.html" class="flex items-center gap-sm px-sm py-sm rounded text-text-secondary hover:bg-surface-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+          <span>View Site</span>
+        </a>
+        <a href="../login/Login.html" class="flex items-center gap-sm px-sm py-sm rounded text-text-secondary hover:bg-error-container hover:text-on-error-container font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-surface border-b border-border h-[64px] px-md lg:px-xl flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <button type="button" id="open-drawer-btn" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-[38px] h-[38px] rounded border border-border text-on-surface hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <h1 class="font-headline text-headline-md text-on-surface">Bookings</h1>
+        </div>
+
+        <div class="flex items-center gap-sm px-sm py-xs rounded border border-border bg-background">
+          <span class="w-[26px] h-[26px] rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-sm">MS</span>
+          <span class="font-label text-label-lg text-on-surface hidden sm:inline">Marcus Sterling</span>
+        </div>
+      </header>
+
+      <main class="flex-1 p-md lg:p-xl max-w-[1280px] w-full flex flex-col gap-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+          <p class="text-body-md text-text-secondary">Recent customer reservations and ticket allocations across all events.</p>
+          <span class="text-body-sm text-text-secondary tabular-nums">Showing 4 recent bookings</span>
+        </div>
+
+        <div class="bg-surface border border-border rounded-lg overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-muted border-b border-border">
+                <tr>
+                  <th scope="col" class="px-lg py-md font-label text-label-sm text-on-surface-muted">Booking Reference</th>
+                  <th scope="col" class="px-lg py-md font-label text-label-sm text-on-surface-muted">Customer Name</th>
+                  <th scope="col" class="px-lg py-md font-label text-label-sm text-on-surface-muted">Event</th>
+                  <th scope="col" class="px-lg py-md font-label text-label-sm text-on-surface-muted">Tickets</th>
+                  <th scope="col" class="px-lg py-md font-label text-label-sm text-on-surface-muted">Total Price</th>
+                  <th scope="col" class="px-lg py-md font-label text-label-sm text-on-surface-muted">Booking Date</th>
+                  <th scope="col" class="px-lg py-md font-label text-label-sm text-on-surface-muted">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr class="hover:bg-background transition-colors duration-state-change">
+                  <td class="px-lg py-md font-label text-label-lg text-primary tabular-nums">EVL-89421</td>
+                  <td class="px-lg py-md text-body-md text-on-surface">Clara Vance</td>
+                  <td class="px-lg py-md text-body-sm text-text-secondary">Candlelight String Quartet</td>
+                  <td class="px-lg py-md text-body-md text-on-surface tabular-nums">2</td>
+                  <td class="px-lg py-md text-body-md text-on-surface tabular-nums">$96.00</td>
+                  <td class="px-lg py-md text-body-sm text-text-secondary tabular-nums">Oct 12, 2026</td>
+                  <td class="px-lg py-md">
+                    <span class="inline-flex items-center px-sm py-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Confirmed</span>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-background transition-colors duration-state-change">
+                  <td class="px-lg py-md font-label text-label-lg text-primary tabular-nums">EVL-89390</td>
+                  <td class="px-lg py-md text-body-md text-on-surface">Julian Mercer</td>
+                  <td class="px-lg py-md text-body-sm text-text-secondary">Orchard Harvest Supper Club</td>
+                  <td class="px-lg py-md text-body-md text-on-surface tabular-nums">4</td>
+                  <td class="px-lg py-md text-body-md text-on-surface tabular-nums">$440.00</td>
+                  <td class="px-lg py-md text-body-sm text-text-secondary tabular-nums">Oct 10, 2026</td>
+                  <td class="px-lg py-md">
+                    <span class="inline-flex items-center px-sm py-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Confirmed</span>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-background transition-colors duration-state-change">
+                  <td class="px-lg py-md font-label text-label-lg text-primary tabular-nums">EVL-89104</td>
+                  <td class="px-lg py-md text-body-md text-on-surface">Clara Vance</td>
+                  <td class="px-lg py-md text-body-sm text-text-secondary">Wheel-Thrown Stoneware</td>
+                  <td class="px-lg py-md text-body-md text-on-surface tabular-nums">1</td>
+                  <td class="px-lg py-md text-body-md text-on-surface tabular-nums">$85.00</td>
+                  <td class="px-lg py-md text-body-sm text-text-secondary tabular-nums">Oct 04, 2026</td>
+                  <td class="px-lg py-md">
+                    <span class="inline-flex items-center px-sm py-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Confirmed</span>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-background transition-colors duration-state-change">
+                  <td class="px-lg py-md font-label text-label-lg text-primary tabular-nums">EVL-88730</td>
+                  <td class="px-lg py-md text-body-md text-on-surface">Nadia Okafor</td>
+                  <td class="px-lg py-md text-body-sm text-text-secondary">Modernist Timber &amp; Brick Tour</td>
+                  <td class="px-lg py-md text-body-md text-on-surface tabular-nums">2</td>
+                  <td class="px-lg py-md text-body-md text-on-surface tabular-nums">$56.00</td>
+                  <td class="px-lg py-md text-body-sm text-text-secondary tabular-nums">Sep 22, 2026</td>
+                  <td class="px-lg py-md">
+                    <span class="inline-flex items-center px-sm py-xs rounded-sm bg-error-container text-on-error-container font-label text-label-sm">Cancelled</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const openBtn = document.getElementById('open-drawer-btn');
+      const sidebar = document.getElementById('admin-sidebar');
+      const backdrop = document.getElementById('drawer-backdrop');
+      if (openBtn && sidebar && backdrop) {
+        openBtn.addEventListener('click', () => {
+          sidebar.classList.remove('hidden');
+          sidebar.classList.add('flex');
+          backdrop.classList.remove('hidden');
+        });
+        backdrop.addEventListener('click', () => {
+          sidebar.classList.add('hidden');
+          backdrop.classList.add('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

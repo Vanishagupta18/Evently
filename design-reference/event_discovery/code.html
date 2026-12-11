@@ -1,0 +1,537 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evently — Discover events. Make memories.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#253C35',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#354D43',
+        'secondary': '#354D43',
+        'on-secondary': '#FFFFFF',
+        'accent': '#D9A66C',
+        'on-accent': '#252923',
+        'background': '#F7F6F1',
+        'on-background': '#252923',
+        'surface': '#FFFFFF',
+        'on-surface': '#252923',
+        'surface-muted': '#EFEEE7',
+        'on-surface-muted': '#252923',
+        'text-secondary': '#77766E',
+        'border': '#E7E4DC',
+        'border-strong': '#C7C7C2',
+        'success': '#47785C',
+        'on-success': '#FFFFFF',
+        'success-container': '#EAF2ED',
+        'on-success-container': '#253C35',
+        'error': '#B6534B',
+        'on-error': '#FFFFFF',
+        'error-container': '#F9ECEB',
+        'on-error-container': '#7A2E28',
+        'warning': '#C28B43',
+        'on-warning': '#252923',
+        'warning-container': '#FAF2E6',
+        'on-warning-container': '#5C3D14',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-editorial': ['34px', { lineHeight: '42px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-editorial-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Playfair+Display:ital,wght@0,500..700;1,500..700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Navigation -->
+    <header class="bg-surface border-b border-border sticky top-0 z-30">
+      <div class="max-w-[1200px] mx-auto px-md md:px-lg h-[68px] flex items-center justify-between gap-md">
+        <a href="EventDiscovery.html" class="flex items-center gap-sm text-primary">
+          <span class="w-[28px] h-[28px] rounded bg-primary text-on-primary flex items-center justify-center font-display text-title-md">E</span>
+          <span class="font-display text-headline-md text-primary tracking-tight">Evently</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-lg">
+          <a href="EventDiscovery.html" class="font-label text-label-lg text-primary border-b-2 border-primary py-xs">Explore Events</a>
+          <a href="../my-bookings/MyBookings.html" class="font-label text-label-lg text-text-secondary hover:text-on-surface transition-colors duration-state-change">My Bookings</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-sm">
+          <a href="../login/Login.html" class="inline-flex items-center justify-center px-md py-sm rounded border border-border bg-surface text-on-surface font-label text-label-lg hover:bg-surface-muted transition-colors duration-state-change">Login</a>
+          <a href="../register/Register.html" class="inline-flex items-center justify-center px-md py-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">Register</a>
+        </div>
+
+        <button type="button" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-[40px] h-[40px] rounded border border-border text-on-surface hover:bg-surface-muted">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" class="hidden md:hidden border-t border-border bg-surface px-md py-md flex flex-col gap-sm">
+        <a href="EventDiscovery.html" class="px-sm py-sm rounded bg-surface-muted font-label text-label-lg text-primary">Explore Events</a>
+        <a href="../my-bookings/MyBookings.html" class="px-sm py-sm rounded font-label text-label-lg text-on-surface hover:bg-surface-muted">My Bookings</a>
+        <div class="pt-sm border-t border-border flex items-center gap-sm">
+          <a href="../login/Login.html" class="flex-1 text-center px-md py-sm rounded border border-border font-label text-label-lg text-on-surface">Login</a>
+          <a href="../register/Register.html" class="flex-1 text-center px-md py-sm rounded bg-primary font-label text-label-lg text-on-primary">Register</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section class="border-b border-border bg-surface">
+        <div class="max-w-[1200px] mx-auto px-md md:px-lg py-xl md:py-2xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-md">
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+              Find your next experience.
+            </h1>
+            <p class="text-body-lg text-text-secondary max-w-prose text-pretty">
+              Discover intimate concerts, hands-on workshops, and seasonal gatherings curated across Portland, Seattle, and the Pacific Northwest.
+            </p>
+
+            <!-- Prominent Search Bar -->
+            <div class="mt-sm flex flex-col sm:flex-row gap-sm max-w-[600px]">
+              <div class="relative flex-1 flex items-center">
+                <span class="material-symbols-outlined text-[20px] text-text-secondary absolute left-md pointer-events-none" aria-hidden="true">search</span>
+                <input id="search-input" type="search" placeholder="Search events, venues or experiences" aria-label="Search events, venues or experiences" class="w-full rounded border border-border bg-background pl-[44px] pr-[40px] py-md text-body-md text-on-surface placeholder:text-text-secondary focus:bg-surface focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change">
+                <button type="button" id="clear-search-btn" aria-label="Clear search" class="hidden absolute right-sm w-[28px] h-[28px] rounded-sm items-center justify-center text-text-secondary hover:text-on-surface hover:bg-surface-muted">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+                </button>
+              </div>
+              <button type="button" id="search-submit-btn" class="inline-flex items-center justify-center px-lg py-md rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change whitespace-nowrap">
+                Search Events
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="rounded-lg overflow-hidden border border-border bg-surface-muted aspect-[16/10]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAsE3CktX8rUptRIZAdvpVyqD43m1q6YGgTRzyk4o-At5j_c4Z7D1DoFWUwSKMpJOZnaPOMYN-msZmELuN4uzihhQyo3EVWE4kNN0nhfrb4VCPsBHGRRcvXuC-O0J84YMiDTZpcPDYiqpJG9DLELYJV4yYQDpd0nt-fefvW5qA-n3rPJEBahVxDjyyYnBSqHlMm3-tNaZ8nvqEz2lbyIqOePsYmfGzLTxOuVXJawVDuQaJ3FL64oB4" alt="Guests gathered at an intimate outdoor courtyard concert at golden hour" class="w-full h-full object-cover">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filters + Upcoming Events -->
+      <section class="max-w-[1200px] mx-auto px-md md:px-lg py-xl md:py-2xl flex flex-col gap-xl">
+        <!-- Search & Filters Bar -->
+        <div class="bg-surface border border-border rounded-lg p-md md:p-lg">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-md items-end">
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-text-secondary">Category</span>
+              <select id="filter-category" class="rounded border border-border bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="all">All categories</option>
+                <option value="Music &amp; Live Arts">Music &amp; Live Arts</option>
+                <option value="Craft &amp; Workshops">Craft &amp; Workshops</option>
+                <option value="Food &amp; Drink">Food &amp; Drink</option>
+                <option value="Architecture &amp; Design">Architecture &amp; Design</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-text-secondary">From date</span>
+              <input id="filter-date-start" type="date" value="2026-10-20" class="rounded border border-border bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary tabular-nums">
+            </label>
+
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-text-secondary">To date</span>
+              <input id="filter-date-end" type="date" value="2026-11-15" class="rounded border border-border bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary tabular-nums">
+            </label>
+
+            <div class="grid grid-cols-2 gap-sm">
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-text-secondary">Min price</span>
+                <input id="filter-min-price" type="number" min="0" placeholder="$0" class="rounded border border-border bg-surface px-sm py-sm text-body-md text-on-surface placeholder:text-text-secondary focus:border-primary focus:ring-1 focus:ring-primary tabular-nums">
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-text-secondary">Max price</span>
+                <input id="filter-max-price" type="number" min="0" placeholder="$150" class="rounded border border-border bg-surface px-sm py-sm text-body-md text-on-surface placeholder:text-text-secondary focus:border-primary focus:ring-1 focus:ring-primary tabular-nums">
+              </label>
+            </div>
+
+            <div class="flex items-center gap-sm">
+              <button type="button" id="reset-filters-btn" class="w-full inline-flex items-center justify-center px-md py-sm min-h-[42px] rounded border border-border bg-surface text-on-surface font-label text-label-lg hover:bg-surface-muted transition-colors duration-state-change">
+                Reset Filters
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-sm">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">Upcoming events</h2>
+            <p class="text-body-md text-text-secondary mt-xs">Thoughtfully hosted gatherings with live seat availability.</p>
+          </div>
+          <p id="results-count" class="text-body-sm text-text-secondary tabular-nums">Showing 6 events</p>
+        </div>
+
+        <!-- Event Grid (Max 3 columns on desktop) -->
+        <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
+          <!-- Card 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Music &amp; Live Arts" data-price="48" data-title="candlelight string quartet autumn suites st jude conservatory portland" class="event-card flex flex-col bg-surface border border-border rounded-lg overflow-hidden h-full">
+            <div class="aspect-[16/10] w-full bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkcMfLjuyClSmrhR0N-4atMheZCkxWhZMSp3rvULrMHaJWJ9KUWe8QWUW3r31XjiZBSxy_Lnn0_aEQlyRfZtpv0awfC4O8j1fNH76A_s12mNNsqpHJwjtk9qwomfqnKawtKn3yxCIH5rMvayhBcNuu-ZA_DRhNz15_POodHTRcWkni_iUOxL-4qiwEPyC5PzZQKDjBSsUd3AIP3jP1EdhQFYwPZAgcQ8zaY5-UghlOmkogpfgk" alt="Candlelight string quartet performing in a conservatory" class="w-full h-full object-cover">
+            </div>
+            <div class="p-lg flex flex-col flex-1 gap-md">
+              <header class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Music &amp; Live Arts</span>
+                <h3 class="font-headline text-title-md text-on-surface text-balance" data-design-text-token="title-md">Candlelight String Quartet: Autumn Suites</h3>
+              </header>
+              <div class="flex flex-col gap-xs text-body-sm text-text-secondary">
+                <div class="flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_today</span>
+                  <span data-design-text-token="body-sm">Sat, Oct 24 · 7:30 PM</span>
+                </div>
+                <div class="flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                  <span data-design-text-token="body-sm">St. Jude Conservatory, Portland</span>
+                </div>
+              </div>
+              <footer class="mt-auto pt-md border-t border-border flex items-center justify-between gap-md">
+                <div class="flex flex-col">
+                  <span class="font-headline text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">$48.00</span>
+                  <span class="text-label-sm text-text-secondary tabular-nums" data-design-text-token="label-sm">18 seats left</span>
+                </div>
+                <a href="../event-details/EventDetails.html" class="inline-flex items-center justify-center px-md py-sm rounded border border-border bg-surface text-on-surface font-label text-label-lg hover:bg-surface-muted transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">View Details</span>
+                </a>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Craft &amp; Workshops" data-price="85" data-title="wheel-thrown stoneware intensive alder clay studio seattle" class="event-card flex flex-col bg-surface border border-border rounded-lg overflow-hidden h-full">
+            <div class="aspect-[16/10] w-full bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC0k5bOxcWJjBana2hggz7e3iKiuhU1lg47A4AUcWGyP-vfiBgv974KSpis6Bi2K0-2nbMeMTdfezufpf_Y2MbSRteR1vpXovg--Fq8MTPLsIAgWjrnz6PUdH3ZvRN0oE6OkwL3yZlcW1Vmy-NUqOp4_4NInhItS-xlBPBpvbW8FM9IUGiNfR_aF_wCNv2Y3djdb6tuL5Ska35JKzOQofbAjkjaX2ZHDALOFrdhnXnjJ46gSC0hcupV" alt="Hands shaping stoneware clay on a pottery wheel" class="w-full h-full object-cover">
+            </div>
+            <div class="p-lg flex flex-col flex-1 gap-md">
+              <header class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Craft &amp; Workshops</span>
+                <h3 class="font-headline text-title-md text-on-surface text-balance" data-design-text-token="title-md">Wheel-Thrown Stoneware Intensive</h3>
+              </header>
+              <div class="flex flex-col gap-xs text-body-sm text-text-secondary">
+                <div class="flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_today</span>
+                  <span data-design-text-token="body-sm">Sun, Oct 25 · 10:00 AM</span>
+                </div>
+                <div class="flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                  <span data-design-text-token="body-sm">Alder Clay Studio, Seattle</span>
+                </div>
+              </div>
+              <footer class="mt-auto pt-md border-t border-border flex items-center justify-between gap-md">
+                <div class="flex flex-col">
+                  <span class="font-headline text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">$85.00</span>
+                  <span class="text-label-sm text-on-warning-container bg-warning-container px-xs rounded-sm w-fit tabular-nums" data-design-text-token="label-sm">6 seats left</span>
+                </div>
+                <a href="../event-details/EventDetails.html" class="inline-flex items-center justify-center px-md py-sm rounded border border-border bg-surface text-on-surface font-label text-label-lg hover:bg-surface-muted transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">View Details</span>
+                </a>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Food &amp; Drink" data-price="110" data-title="orchard harvest supper club willamette grove barn eugene" class="event-card flex flex-col bg-surface border border-border rounded-lg overflow-hidden h-full">
+            <div class="aspect-[16/10] w-full bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB8b6J5ywVKuFLohS5IYvYe4IeKTAzRjWjC9J4s57udwl420J5_b7ZY1hoq2dVuDvBfXoBHwWArCptD5t8WYRA_BslUipoAxr22JiUMcz1sCtAGj6wA6uZ87jcMmLF9ZVzN4zjqQVYhO1OnRtxmhdryBGANTubODTfWsazYPA0BQi4wdIwV4FNP3jcqWRgyLaRffEPgqn89RiML011LzWYz9s5vh7eiFF4tt7n_BpUzq72giOam" alt="Long wooden communal farm-to-table dinner table in an orchard" class="w-full h-full object-cover">
+            </div>
+            <div class="p-lg flex flex-col flex-1 gap-md">
+              <header class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Food &amp; Drink</span>
+                <h3 class="font-headline text-title-md text-on-surface text-balance" data-design-text-token="title-md">Orchard Harvest Supper Club</h3>
+              </header>
+              <div class="flex flex-col gap-xs text-body-sm text-text-secondary">
+                <div class="flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_today</span>
+                  <span data-design-text-token="body-sm">Fri, Oct 30 · 6:30 PM</span>
+                </div>
+                <div class="flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                  <span data-design-text-token="body-sm">Willamette Grove Barn, Eugene</span>
+                </div>
+              </div>
+              <footer class="mt-auto pt-md border-t border-border flex items-center justify-between gap-md">
+                <div class="flex flex-col">
+                  <span class="font-headline text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">$110.00</span>
+                  <span class="text-label-sm text-text-secondary tabular-nums" data-design-text-token="label-sm">12 seats left</span>
+                </div>
+                <a href="../event-details/EventDetails.html" class="inline-flex items-center justify-center px-md py-sm rounded border border-border bg-surface text-on-surface font-label text-label-lg hover:bg-surface-muted transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">View Details</span>
+                </a>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Architecture &amp; Design" data-price="28" data-title="modernist timber brick walking tour civic pavilion courtyard portland" class="event-card flex flex-col bg-surface border border-border rounded-lg overflow-hidden h-full">
+            <div class="aspect-[16/10] w-full bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2XZ2cCZg74Db16WC5WUjbokIPn-RT0dVOIPn61Uvqw_wCXmCCHlQbJ6yYLdH8h8seWE3QClmxjdxaXNejgYjSe_qS7x6_1ODb8bEmu7-bl3Xc6yvczNOQBctR1wu1_rSubSpbMOsLI5xxc6zZJZ6ngifBP1wJk1E9FjfQovp5tNwOD4zKUZRODqgDRke3Wd3_TSEBxMmuOVO9RtgGUfM_iJnGI5IO3fCp70_Ddc4KLMShx1VLPmd8pwM1pg" alt="Visitors on an architectural walking tour outside a modernist pavilion" class="w-full h-full object-cover">
+            </div>
+            <div class="p-lg flex flex-col flex-1 gap-md">
+              <header class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Architecture &amp; Design</span>
+                <h3 class="font-headline text-title-md text-on-surface text-balance" data-design-text-token="title-md">Modernist Timber &amp; Brick Walking Tour</h3>
+              </header>
+              <div class="flex flex-col gap-xs text-body-sm text-text-secondary">
+                <div class="flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_today</span>
+                  <span data-design-text-token="body-sm">Sat, Oct 31 · 9:30 AM</span>
+                </div>
+                <div class="flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                  <span data-design-text-token="body-sm">Civic Pavilion Courtyard, Portland</span>
+                </div>
+              </div>
+              <footer class="mt-auto pt-md border-t border-border flex items-center justify-between gap-md">
+                <div class="flex flex-col">
+                  <span class="font-headline text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">$28.00</span>
+                  <span class="text-label-sm text-text-secondary tabular-nums" data-design-text-token="label-sm">24 seats left</span>
+                </div>
+                <a href="../event-details/EventDetails.html" class="inline-flex items-center justify-center px-md py-sm rounded border border-border bg-surface text-on-surface font-label text-label-lg hover:bg-surface-muted transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">View Details</span>
+                </a>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 5 (Sold out example) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Craft &amp; Workshops" data-price="62" data-title="glasshouse botanical watercolor volunteer park conservatory seattle" class="event-card flex flex-col bg-surface border border-border rounded-lg overflow-hidden h-full">
+            <div class="aspect-[16/10] w-full bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAz8fdXqsfjty7Il967LEs2gemljWmHKPhuY8uBwqSwRnlp6jPX8ojo3_nYMlXmwJAw-SwGUJwKMlUQYRr2PJGF-M99ipIWSLIfE9xXDErmWKeAXDPK2PbuIDxiWlcFStMOPqDV5NIbBeBTs1uxlFhnektVXL-i5TcaHAZp-N9CxtIvA-FE3bNJE9fAl_F7Od27jl_qQgFFLNpqWdF2buGPIDiSKXiCrtis_rGRjmgW8PbILqhsbjYJ2w" alt="Botanical watercolor workshop table in a sunlit glasshouse" class="w-full h-full object-cover">
+            </div>
+            <div class="p-lg flex flex-col flex-1 gap-md">
+              <header class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Craft &amp; Workshops</span>
+                <h3 class="font-headline text-title-md text-on-surface text-balance" data-design-text-token="title-md">Glasshouse Botanical Watercolor</h3>
+              </header>
+              <div class="flex flex-col gap-xs text-body-sm text-text-secondary">
+                <div class="flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_today</span>
+                  <span data-design-text-token="body-sm">Sun, Nov 1 · 1:00 PM</span>
+                </div>
+                <div class="flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                  <span data-design-text-token="body-sm">Volunteer Park Conservatory, Seattle</span>
+                </div>
+              </div>
+              <footer class="mt-auto pt-md border-t border-border flex items-center justify-between gap-md">
+                <div class="flex flex-col">
+                  <span class="font-headline text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">$62.00</span>
+                  <span class="text-label-sm text-on-error-container bg-error-container px-xs rounded-sm w-fit" data-design-text-token="label-sm">Sold out</span>
+                </div>
+                <a href="../event-details/EventDetails.html" class="inline-flex items-center justify-center px-md py-sm rounded border border-border bg-surface text-on-surface font-label text-label-lg hover:bg-surface-muted transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">View Details</span>
+                </a>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Music &amp; Live Arts" data-price="42" data-title="late autumn acoustic jazz trio cedar listening room portland" class="event-card flex flex-col bg-surface border border-border rounded-lg overflow-hidden h-full">
+            <div class="aspect-[16/10] w-full bg-surface-muted overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-0rT4unkdjHYCoqhC1fTszhr8F-kkKkhBeQ6gLy7fAyjdRUzPZwQqFiOCfyPGy3QQPOioLTEpeB5FMPND9_RY8h4ubtiUtceM59ylwtJ80zeRkv_nrVEEa8hERu5MRSvdeAV7A9uW6YMxJb524L3k46YW7aWpzgE3F-j0Ru0p-J6E-3jv21qwgLzqbiD8Z6gCt6nNGqGZ05sZ-YCVpq3ta5K58IlABIYvTZwtQnv9eRA1" alt="Acoustic jazz trio performing in a warm wood-paneled listening room" class="w-full h-full object-cover">
+            </div>
+            <div class="p-lg flex flex-col flex-1 gap-md">
+              <header class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Music &amp; Live Arts</span>
+                <h3 class="font-headline text-title-md text-on-surface text-balance" data-design-text-token="title-md">Late Autumn Acoustic Jazz Trio</h3>
+              </header>
+              <div class="flex flex-col gap-xs text-body-sm text-text-secondary">
+                <div class="flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_today</span>
+                  <span data-design-text-token="body-sm">Thu, Nov 5 · 8:00 PM</span>
+                </div>
+                <div class="flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                  <span data-design-text-token="body-sm">The Cedar Listening Room, Portland</span>
+                </div>
+              </div>
+              <footer class="mt-auto pt-md border-t border-border flex items-center justify-between gap-md">
+                <div class="flex flex-col">
+                  <span class="font-headline text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">$42.00</span>
+                  <span class="text-label-sm text-text-secondary tabular-nums" data-design-text-token="label-sm">34 seats left</span>
+                </div>
+                <a href="../event-details/EventDetails.html" class="inline-flex items-center justify-center px-md py-sm rounded border border-border bg-surface text-on-surface font-label text-label-lg hover:bg-surface-muted transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">View Details</span>
+                </a>
+              </footer>
+            </div>
+          </article>
+        </div>
+
+        <!-- Empty State (shown when filters match 0 events) -->
+        <div id="empty-state" class="hidden bg-surface border border-border rounded-lg p-2xl text-center flex flex-col items-center gap-md">
+          <div class="w-[48px] h-[48px] rounded-full bg-surface-muted text-on-surface-muted flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">event_busy</span>
+          </div>
+          <div class="flex flex-col gap-xs max-w-md">
+            <h3 class="font-headline text-headline-md text-on-surface">No events match your filters</h3>
+            <p class="text-body-md text-text-secondary">Try broadening your price range, clearing the search term, or selecting another category.</p>
+          </div>
+          <button type="button" id="empty-reset-btn" class="inline-flex items-center justify-center px-lg py-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+            Clear All Filters
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="bg-surface border-t border-border">
+      <div class="max-w-[1200px] mx-auto px-md md:px-lg py-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <span class="font-display text-title-md text-primary">Evently</span>
+          <span class="text-body-sm text-text-secondary">Discover events. Make memories.</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-lg text-body-sm text-text-secondary">
+          <a href="EventDiscovery.html" class="hover:text-on-surface">Explore Events</a>
+          <a href="../my-bookings/MyBookings.html" class="hover:text-on-surface">My Bookings</a>
+          <a href="../admin-overview/AdminOverview.html" class="hover:text-on-surface">Organizer Portal</a>
+          <span>© 2026 Evently</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+          const isOpen = !mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden');
+          mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+
+      const searchInput = document.getElementById('search-input');
+      const clearSearchBtn = document.getElementById('clear-search-btn');
+      const categorySelect = document.getElementById('filter-category');
+      const minPriceInput = document.getElementById('filter-min-price');
+      const maxPriceInput = document.getElementById('filter-max-price');
+      const resetBtn = document.getElementById('reset-filters-btn');
+      const emptyResetBtn = document.getElementById('empty-reset-btn');
+      const cards = Array.from(document.querySelectorAll('.event-card'));
+      const grid = document.getElementById('events-grid');
+      const emptyState = document.getElementById('empty-state');
+      const resultsCount = document.getElementById('results-count');
+
+      function applyFilters() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        const cat = categorySelect.value;
+        const minP = minPriceInput.value ? Number(minPriceInput.value) : 0;
+        const maxP = maxPriceInput.value ? Number(maxPriceInput.value) : Infinity;
+
+        if (q.length > 0) {
+          clearSearchBtn.classList.remove('hidden');
+          clearSearchBtn.classList.add('inline-flex');
+        } else {
+          clearSearchBtn.classList.add('hidden');
+          clearSearchBtn.classList.remove('inline-flex');
+        }
+
+        let visible = 0;
+        cards.forEach((card) => {
+          const title = card.dataset.title || '';
+          const category = card.dataset.category || '';
+          const price = Number(card.dataset.price || 0);
+          const matchQ = !q || title.includes(q);
+          const matchCat = cat === 'all' || category === cat;
+          const matchPrice = price >= minP && price <= maxP;
+
+          if (matchQ && matchCat && matchPrice) {
+            card.classList.remove('hidden');
+            visible++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        resultsCount.textContent = `Showing ${visible} ${visible === 1 ? 'event' : 'events'}`;
+        if (visible === 0) {
+          grid.classList.add('hidden');
+          emptyState.classList.remove('hidden');
+        } else {
+          grid.classList.remove('hidden');
+          emptyState.classList.add('hidden');
+        }
+      }
+
+      function resetAll() {
+        searchInput.value = '';
+        categorySelect.value = 'all';
+        minPriceInput.value = '';
+        maxPriceInput.value = '';
+        applyFilters();
+      }
+
+      searchInput.addEventListener('input', applyFilters);
+      categorySelect.addEventListener('change', applyFilters);
+      minPriceInput.addEventListener('input', applyFilters);
+      maxPriceInput.addEventListener('input', applyFilters);
+      clearSearchBtn.addEventListener('click', () => { searchInput.value = ''; applyFilters(); searchInput.focus(); });
+      resetBtn.addEventListener('click', resetAll);
+      emptyResetBtn.addEventListener('click', resetAll);
+    })();
+  </script>
+
+
+</body></html>

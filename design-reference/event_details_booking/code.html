@@ -1,0 +1,401 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candlelight String Quartet — Evently</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#253C35',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#354D43',
+        'secondary': '#354D43',
+        'on-secondary': '#FFFFFF',
+        'accent': '#D9A66C',
+        'on-accent': '#252923',
+        'background': '#F7F6F1',
+        'on-background': '#252923',
+        'surface': '#FFFFFF',
+        'on-surface': '#252923',
+        'surface-muted': '#EFEEE7',
+        'on-surface-muted': '#252923',
+        'text-secondary': '#77766E',
+        'border': '#E7E4DC',
+        'border-strong': '#C7C7C2',
+        'success': '#47785C',
+        'on-success': '#FFFFFF',
+        'success-container': '#EAF2ED',
+        'on-success-container': '#253C35',
+        'error': '#B6534B',
+        'on-error': '#FFFFFF',
+        'error-container': '#F9ECEB',
+        'on-error-container': '#7A2E28',
+        'warning': '#C28B43',
+        'on-warning': '#252923',
+        'warning-container': '#FAF2E6',
+        'on-warning-container': '#5C3D14',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-editorial': ['34px', { lineHeight: '42px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-editorial-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Playfair+Display:ital,wght@0,500..700;1,500..700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Navigation -->
+    <header class="bg-surface border-b border-border sticky top-0 z-30">
+      <div class="max-w-[1200px] mx-auto px-md md:px-lg h-[68px] flex items-center justify-between gap-md">
+        <a href="../event-discovery/EventDiscovery.html" class="flex items-center gap-sm text-primary">
+          <span class="w-[28px] h-[28px] rounded bg-primary text-on-primary flex items-center justify-center font-display text-title-md">E</span>
+          <span class="font-display text-headline-md text-primary tracking-tight">Evently</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-lg">
+          <a href="../event-discovery/EventDiscovery.html" class="font-label text-label-lg text-primary border-b-2 border-primary py-xs">Explore Events</a>
+          <a href="../my-bookings/MyBookings.html" class="font-label text-label-lg text-text-secondary hover:text-on-surface transition-colors duration-state-change">My Bookings</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-sm">
+          <a href="../login/Login.html" class="inline-flex items-center justify-center px-md py-sm rounded border border-border bg-surface text-on-surface font-label text-label-lg hover:bg-surface-muted transition-colors duration-state-change">Login</a>
+          <a href="../register/Register.html" class="inline-flex items-center justify-center px-md py-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">Register</a>
+        </div>
+
+        <button type="button" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-[40px] h-[40px] rounded border border-border text-on-surface hover:bg-surface-muted">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-md md:px-lg py-xl">
+      <!-- Back link -->
+      <div class="mb-lg flex flex-wrap items-center justify-between gap-md">
+        <a href="../event-discovery/EventDiscovery.html" class="inline-flex items-center gap-xs text-label-lg font-label text-text-secondary hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span>Back to Explore Events</span>
+        </a>
+
+        <!-- Interactive State Preview Switcher for UX Review -->
+        <div class="flex flex-wrap items-center gap-xs bg-surface border border-border rounded px-sm py-xs">
+          <span class="text-label-sm text-text-secondary mr-xs">State preview:</span>
+          <button type="button" data-state="available" class="state-btn px-sm py-xs rounded-sm text-label-sm font-label bg-primary text-on-primary">Available</button>
+          <button type="button" data-state="soldout" class="state-btn px-sm py-xs rounded-sm text-label-sm font-label text-text-secondary hover:bg-surface-muted">Sold out</button>
+          <button type="button" data-state="started" class="state-btn px-sm py-xs rounded-sm text-label-sm font-label text-text-secondary hover:bg-surface-muted">Started</button>
+          <button type="button" data-state="insufficient" class="state-btn px-sm py-xs rounded-sm text-label-sm font-label text-text-secondary hover:bg-surface-muted">Insufficient seats</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+        <!-- Left: Event Cover & Details -->
+        <div class="lg:col-span-7 flex flex-col gap-lg">
+          <div class="rounded-lg overflow-hidden border border-border bg-surface-muted aspect-[16/9]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkcMfLjuyClSmrhR0N-4atMheZCkxWhZMSp3rvULrMHaJWJ9KUWe8QWUW3r31XjiZBSxy_Lnn0_aEQlyRfZtpv0awfC4O8j1fNH76A_s12mNNsqpHJwjtk9qwomfqnKawtKn3yxCIH5rMvayhBcNuu-ZA_DRhNz15_POodHTRcWkni_iUOxL-4qiwEPyC5PzZQKDjBSsUd3AIP3jP1EdhQFYwPZAgcQ8zaY5-UghlOmkogpfgk" alt="Candlelight string quartet performing inside St. Jude Conservatory" class="w-full h-full object-cover">
+          </div>
+
+          <div class="flex flex-col gap-md">
+            <div class="flex flex-wrap items-center gap-sm">
+              <span class="px-sm py-xs rounded-sm bg-surface-muted text-on-surface-muted font-label text-label-sm">Music &amp; Live Arts</span>
+              <span id="availability-badge" class="px-sm py-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm tabular-nums">18 seats available</span>
+            </div>
+
+            <h1 class="font-display text-headline-editorial-mobile md:text-headline-editorial text-on-surface text-balance">
+              Candlelight String Quartet: Autumn Suites
+            </h1>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-md bg-surface border border-border rounded-lg p-md">
+              <div class="flex items-start gap-sm">
+                <span class="material-symbols-outlined text-[20px] text-primary mt-[2px]" aria-hidden="true">calendar_today</span>
+                <div>
+                  <p class="font-label text-label-sm text-text-secondary">Date &amp; Time</p>
+                  <p class="text-body-md text-on-surface font-label">Saturday, Oct 24, 2026 · 7:30 PM</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-sm">
+                <span class="material-symbols-outlined text-[20px] text-primary mt-[2px]" aria-hidden="true">location_on</span>
+                <div>
+                  <p class="font-label text-label-sm text-text-secondary">Venue &amp; Location</p>
+                  <p class="text-body-md text-on-surface font-label">St. Jude Conservatory, 412 NW Alder St, Portland</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-sm pt-sm">
+              <h2 class="font-headline text-headline-md text-on-surface">About this experience</h2>
+              <p class="text-body-lg text-text-secondary leading-relaxed max-w-prose text-pretty">
+                Set inside the cedar-lined acoustics of St. Jude Conservatory, the Cascadia String Quartet performs an intimate 75-minute program of Debussy, Caroline Shaw, and Vivaldi illuminated solely by beeswax candlelight.
+              </p>
+              <p class="text-body-md text-text-secondary leading-relaxed max-w-prose text-pretty">
+                Doors open 30 minutes before the performance for complimentary herbal tea in the courtyard. Unreserved acoustic seating is arranged in curved rows for clear sightlines from every seat.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Distinct, Compact Booking Panel -->
+        <aside class="lg:col-span-5">
+          <div class="bg-surface border border-border rounded-lg p-lg flex flex-col gap-lg">
+            <div class="flex items-baseline justify-between border-b border-border pb-md">
+              <div>
+                <p class="font-label text-label-sm text-text-secondary">Ticket price</p>
+                <p class="font-headline text-headline-lg text-on-surface tabular-nums">$48.00 <span class="text-body-sm font-body text-text-secondary">/ guest</span></p>
+              </div>
+              <p id="panel-seats-text" class="text-body-sm text-text-secondary tabular-nums">18 of 120 left</p>
+            </div>
+
+            <!-- State Alert Banner (Sold out / Started / Insufficient / Invalid / Success) -->
+            <div id="state-alert" class="hidden rounded p-md border text-body-sm flex items-start gap-sm" role="alert">
+              <span id="state-alert-icon" class="material-symbols-outlined text-[18px] mt-[1px]" aria-hidden="true">info</span>
+              <div class="flex-1">
+                <p id="state-alert-title" class="font-label text-label-lg"></p>
+                <p id="state-alert-desc" class="text-body-sm mt-xs"></p>
+              </div>
+            </div>
+
+            <!-- Quantity Selector -->
+            <div class="flex flex-col gap-xs">
+              <label for="ticket-qty" class="font-label text-label-lg text-on-surface">Number of tickets</label>
+              <div class="flex items-center gap-sm">
+                <button type="button" id="qty-minus" aria-label="Decrease quantity" class="w-[42px] h-[42px] rounded border border-border bg-surface text-on-surface flex items-center justify-center hover:bg-surface-muted disabled:opacity-50">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+                </button>
+                <input id="ticket-qty" type="number" min="1" max="18" value="2" class="w-[80px] text-center rounded border border-border bg-surface py-sm text-body-lg font-label text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                <button type="button" id="qty-plus" aria-label="Increase quantity" class="w-[42px] h-[42px] rounded border border-border bg-surface text-on-surface flex items-center justify-center hover:bg-surface-muted disabled:opacity-50">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                </button>
+                <span class="text-body-sm text-text-secondary ml-xs">Max 10 per order</span>
+              </div>
+            </div>
+
+            <!-- Calculated Total -->
+            <div class="bg-background border border-border rounded p-md flex flex-col gap-xs">
+              <div class="flex items-center justify-between text-body-md text-text-secondary">
+                <span id="calc-breakdown" class="tabular-nums">2 × $48.00</span>
+                <span id="calc-subtotal" class="tabular-nums">$96.00</span>
+              </div>
+              <div class="flex items-center justify-between pt-xs border-t border-border">
+                <span class="font-label text-label-lg text-on-surface">Total</span>
+                <span id="calc-total" class="font-headline text-headline-md text-on-surface tabular-nums">$96.00</span>
+              </div>
+            </div>
+
+            <!-- Primary CTA -->
+            <button type="button" id="book-tickets-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:bg-surface-muted disabled:text-text-secondary disabled:cursor-not-allowed transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" id="book-btn-label">Book Tickets</span>
+            </button>
+
+            <p class="text-body-sm text-text-secondary text-center">
+              Instant confirmation · Free cancellation up to 48 hours before the event
+            </p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="bg-surface border-t border-border mt-2xl">
+      <div class="max-w-[1200px] mx-auto px-md md:px-lg py-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <span class="font-display text-title-md text-primary">Evently</span>
+          <span class="text-body-sm text-text-secondary">Discover events. Make memories.</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-lg text-body-sm text-text-secondary">
+          <a href="../event-discovery/EventDiscovery.html" class="hover:text-on-surface">Explore Events</a>
+          <a href="../my-bookings/MyBookings.html" class="hover:text-on-surface">My Bookings</a>
+          <span>© 2026 Evently</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const PRICE = 48;
+      let availableSeats = 18;
+      const qtyInput = document.getElementById('ticket-qty');
+      const minusBtn = document.getElementById('qty-minus');
+      const plusBtn = document.getElementById('qty-plus');
+      const breakdownEl = document.getElementById('calc-breakdown');
+      const subtotalEl = document.getElementById('calc-subtotal');
+      const totalEl = document.getElementById('calc-total');
+      const bookBtn = document.getElementById('book-tickets-btn');
+      const bookLabel = document.getElementById('book-btn-label');
+      const badgeEl = document.getElementById('availability-badge');
+      const panelSeatsEl = document.getElementById('panel-seats-text');
+      const alertBox = document.getElementById('state-alert');
+      const alertIcon = document.getElementById('state-alert-icon');
+      const alertTitle = document.getElementById('state-alert-title');
+      const alertDesc = document.getElementById('state-alert-desc');
+
+      function showAlert(type, title, desc) {
+        alertBox.className = 'rounded p-md border text-body-sm flex items-start gap-sm';
+        if (type === 'error') {
+          alertBox.classList.add('bg-error-container', 'border-error', 'text-on-error-container');
+          alertIcon.textContent = 'error';
+        } else if (type === 'warning') {
+          alertBox.classList.add('bg-warning-container', 'border-warning', 'text-on-warning-container');
+          alertIcon.textContent = 'schedule';
+        } else {
+          alertBox.classList.add('bg-success-container', 'border-success', 'text-on-success-container');
+          alertIcon.textContent = 'check_circle';
+        }
+        alertTitle.textContent = title;
+        alertDesc.textContent = desc;
+      }
+
+      function updateTotal() {
+        const val = Number(qtyInput.value);
+        if (!Number.isInteger(val) || val < 1) {
+          breakdownEl.textContent = `0 × $${PRICE}.00`;
+          subtotalEl.textContent = '$0.00';
+          totalEl.textContent = '$0.00';
+          showAlert('error', 'Invalid ticket quantity', 'Please enter a whole number of at least 1 ticket.');
+          return;
+        }
+        if (val > availableSeats && availableSeats > 0) {
+          showAlert('error', 'Insufficient seats available', `Only ${availableSeats} seats remain for this event. Reduce your quantity to continue.`);
+        } else if (availableSeats > 0) {
+          alertBox.classList.add('hidden');
+        }
+        const total = (val * PRICE).toFixed(2);
+        breakdownEl.textContent = `${val} × $${PRICE}.00`;
+        subtotalEl.textContent = `$${total}`;
+        totalEl.textContent = `$${total}`;
+      }
+
+      minusBtn.addEventListener('click', () => {
+        const cur = Math.max(1, Number(qtyInput.value || 1) - 1);
+        qtyInput.value = cur;
+        updateTotal();
+      });
+
+      plusBtn.addEventListener('click', () => {
+        const cur = Number(qtyInput.value || 1) + 1;
+        qtyInput.value = cur;
+        updateTotal();
+      });
+
+      qtyInput.addEventListener('input', updateTotal);
+
+      bookBtn.addEventListener('click', () => {
+        const val = Number(qtyInput.value);
+        if (!Number.isInteger(val) || val < 1 || val > availableSeats) {
+          updateTotal();
+          return;
+        }
+        window.location.href = '../booking-confirmation/BookingConfirmation.html';
+      });
+
+      document.querySelectorAll('.state-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.state-btn').forEach((b) => {
+            b.className = 'state-btn px-sm py-xs rounded-sm text-label-sm font-label text-text-secondary hover:bg-surface-muted';
+          });
+          btn.className = 'state-btn px-sm py-xs rounded-sm text-label-sm font-label bg-primary text-on-primary';
+
+          const st = btn.dataset.state;
+          qtyInput.disabled = false;
+          minusBtn.disabled = false;
+          plusBtn.disabled = false;
+          bookBtn.disabled = false;
+          bookLabel.textContent = 'Book Tickets';
+
+          if (st === 'available') {
+            availableSeats = 18;
+            qtyInput.value = 2;
+            badgeEl.className = 'px-sm py-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm tabular-nums';
+            badgeEl.textContent = '18 seats available';
+            panelSeatsEl.textContent = '18 of 120 left';
+            alertBox.classList.add('hidden');
+            updateTotal();
+          } else if (st === 'soldout') {
+            availableSeats = 0;
+            badgeEl.className = 'px-sm py-xs rounded-sm bg-error-container text-on-error-container font-label text-label-sm';
+            badgeEl.textContent = 'Sold out';
+            panelSeatsEl.textContent = '0 of 120 left';
+            qtyInput.disabled = true;
+            minusBtn.disabled = true;
+            plusBtn.disabled = true;
+            bookBtn.disabled = true;
+            bookLabel.textContent = 'Sold Out';
+            showAlert('error', 'This event is sold out', 'All 120 seats have been booked. Check back later or explore similar events.');
+          } else if (st === 'started') {
+            availableSeats = 18;
+            badgeEl.className = 'px-sm py-xs rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm';
+            badgeEl.textContent = 'Event in progress';
+            qtyInput.disabled = true;
+            minusBtn.disabled = true;
+            plusBtn.disabled = true;
+            bookBtn.disabled = true;
+            bookLabel.textContent = 'Booking Closed';
+            showAlert('warning', 'Event has already started', 'Ticket booking closes once the performance begins.');
+          } else if (st === 'insufficient') {
+            availableSeats = 4;
+            qtyInput.value = 6;
+            badgeEl.className = 'px-sm py-xs rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums';
+            badgeEl.textContent = '4 seats left';
+            panelSeatsEl.textContent = '4 of 120 left';
+            updateTotal();
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

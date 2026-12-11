@@ -1,0 +1,384 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Bookings — Evently</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#253C35',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#354D43',
+        'secondary': '#354D43',
+        'on-secondary': '#FFFFFF',
+        'accent': '#D9A66C',
+        'on-accent': '#252923',
+        'background': '#F7F6F1',
+        'on-background': '#252923',
+        'surface': '#FFFFFF',
+        'on-surface': '#252923',
+        'surface-muted': '#EFEEE7',
+        'on-surface-muted': '#252923',
+        'text-secondary': '#77766E',
+        'border': '#E7E4DC',
+        'border-strong': '#C7C7C2',
+        'success': '#47785C',
+        'on-success': '#FFFFFF',
+        'success-container': '#EAF2ED',
+        'on-success-container': '#253C35',
+        'error': '#B6534B',
+        'on-error': '#FFFFFF',
+        'error-container': '#F9ECEB',
+        'on-error-container': '#7A2E28',
+        'warning': '#C28B43',
+        'on-warning': '#252923',
+        'warning-container': '#FAF2E6',
+        'on-warning-container': '#5C3D14',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-editorial': ['34px', { lineHeight: '42px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-editorial-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Playfair+Display:ital,wght@0,500..700;1,500..700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Authenticated Customer Header -->
+    <header class="bg-surface border-b border-border sticky top-0 z-30">
+      <div class="max-w-[1200px] mx-auto px-md md:px-lg h-[68px] flex items-center justify-between gap-md">
+        <a href="../event-discovery/EventDiscovery.html" class="flex items-center gap-sm text-primary">
+          <span class="w-[28px] h-[28px] rounded bg-primary text-on-primary flex items-center justify-center font-display text-title-md">E</span>
+          <span class="font-display text-headline-md text-primary tracking-tight">Evently</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-lg">
+          <a href="../event-discovery/EventDiscovery.html" class="font-label text-label-lg text-text-secondary hover:text-on-surface transition-colors duration-state-change">Explore Events</a>
+          <a href="MyBookings.html" class="font-label text-label-lg text-primary border-b-2 border-primary py-xs">My Bookings</a>
+        </nav>
+
+        <!-- Small Profile Menu for Authenticated User -->
+        <div class="hidden md:flex items-center gap-sm">
+          <div class="flex items-center gap-sm px-sm py-xs rounded border border-border bg-background">
+            <span class="w-[26px] h-[26px] rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-sm">CV</span>
+            <span class="font-label text-label-lg text-on-surface">Clara Vance</span>
+            <a href="../login/Login.html" class="text-label-sm text-text-secondary hover:text-on-surface ml-xs pl-xs border-l border-border">Logout</a>
+          </div>
+        </div>
+
+        <button type="button" id="mobile-menu-btn" aria-label="Open menu" class="md:hidden inline-flex items-center justify-center w-[40px] h-[40px] rounded border border-border text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-md md:px-lg py-xl flex flex-col gap-xl">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-md">
+        <div>
+          <h1 class="font-display text-headline-editorial-mobile md:text-headline-editorial text-on-surface">My Bookings</h1>
+          <p class="text-body-md text-text-secondary mt-xs">View your upcoming event tickets, booking references, and past reservations.</p>
+        </div>
+
+        <!-- State Switcher for Empty / Loading / Populated -->
+        <div class="flex items-center gap-xs bg-surface border border-border rounded px-sm py-xs self-start">
+          <span class="text-label-sm text-text-secondary mr-xs">View:</span>
+          <button type="button" data-view="list" class="view-btn px-sm py-xs rounded-sm text-label-sm font-label bg-primary text-on-primary">Bookings</button>
+          <button type="button" data-view="loading" class="view-btn px-sm py-xs rounded-sm text-label-sm font-label text-text-secondary hover:bg-surface-muted">Loading</button>
+          <button type="button" data-view="empty" class="view-btn px-sm py-xs rounded-sm text-label-sm font-label text-text-secondary hover:bg-surface-muted">Empty</button>
+        </div>
+      </div>
+
+      <!-- Cancellation Success Message -->
+      <div id="cancel-success-banner" class="hidden rounded-lg p-md bg-success-container border border-success text-on-success-container flex items-center justify-between gap-md" role="status">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+          <span class="font-label text-label-lg">Your booking has been cancelled and your seats have been released.</span>
+        </div>
+        <button type="button" id="dismiss-success" aria-label="Dismiss message" class="text-on-success-container hover:opacity-75">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Bookings List -->
+      <div id="bookings-list" class="flex flex-col gap-md">
+        <!-- Booking 1: Confirmed -->
+        <article class="booking-row bg-surface border border-border rounded-lg p-lg flex flex-col lg:flex-row lg:items-center justify-between gap-lg">
+          <div class="flex flex-col gap-sm">
+            <div class="flex flex-wrap items-center gap-sm">
+              <span class="status-badge inline-flex items-center px-sm py-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Confirmed</span>
+              <span class="text-label-sm text-text-secondary tabular-nums">Ref: EVL-89421</span>
+              <span class="text-label-sm text-text-secondary">· Booked Oct 12, 2026</span>
+            </div>
+            <h2 class="font-headline text-title-md text-on-surface">Candlelight String Quartet: Autumn Suites</h2>
+            <div class="flex flex-wrap items-center gap-md text-body-sm text-text-secondary">
+              <span class="inline-flex items-center gap-xs">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_today</span>
+                Sat, Oct 24, 2026 · 7:30 PM
+              </span>
+              <span class="inline-flex items-center gap-xs">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                St. Jude Conservatory, Portland
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center gap-lg pt-md lg:pt-0 border-t lg:border-t-0 border-border">
+            <div class="flex items-center gap-lg">
+              <div>
+                <p class="text-label-sm text-text-secondary">Tickets</p>
+                <p class="font-label text-label-lg text-on-surface tabular-nums">2 tickets</p>
+              </div>
+              <div>
+                <p class="text-label-sm text-text-secondary">Total paid</p>
+                <p class="font-headline text-title-md text-on-surface tabular-nums">$96.00</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-sm">
+              <a href="../event-details/EventDetails.html" class="inline-flex items-center justify-center px-md py-sm rounded border border-border bg-surface text-on-surface font-label text-label-lg hover:bg-surface-muted transition-colors duration-state-change">
+                View Details
+              </a>
+              <button type="button" class="cancel-trigger inline-flex items-center justify-center px-md py-sm rounded border border-border bg-surface text-error font-label text-label-lg hover:bg-error-container transition-colors duration-state-change">
+                Cancel Booking
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Booking 2: Confirmed -->
+        <article class="booking-row bg-surface border border-border rounded-lg p-lg flex flex-col lg:flex-row lg:items-center justify-between gap-lg">
+          <div class="flex flex-col gap-sm">
+            <div class="flex flex-wrap items-center gap-sm">
+              <span class="status-badge inline-flex items-center px-sm py-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Confirmed</span>
+              <span class="text-label-sm text-text-secondary tabular-nums">Ref: EVL-89104</span>
+              <span class="text-label-sm text-text-secondary">· Booked Oct 04, 2026</span>
+            </div>
+            <h2 class="font-headline text-title-md text-on-surface">Wheel-Thrown Stoneware Intensive</h2>
+            <div class="flex flex-wrap items-center gap-md text-body-sm text-text-secondary">
+              <span class="inline-flex items-center gap-xs">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_today</span>
+                Sun, Oct 25, 2026 · 10:00 AM
+              </span>
+              <span class="inline-flex items-center gap-xs">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                Alder Clay Studio, Seattle
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center gap-lg pt-md lg:pt-0 border-t lg:border-t-0 border-border">
+            <div class="flex items-center gap-lg">
+              <div>
+                <p class="text-label-sm text-text-secondary">Tickets</p>
+                <p class="font-label text-label-lg text-on-surface tabular-nums">1 ticket</p>
+              </div>
+              <div>
+                <p class="text-label-sm text-text-secondary">Total paid</p>
+                <p class="font-headline text-title-md text-on-surface tabular-nums">$85.00</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-sm">
+              <a href="../event-details/EventDetails.html" class="inline-flex items-center justify-center px-md py-sm rounded border border-border bg-surface text-on-surface font-label text-label-lg hover:bg-surface-muted transition-colors duration-state-change">
+                View Details
+              </a>
+              <button type="button" class="cancel-trigger inline-flex items-center justify-center px-md py-sm rounded border border-border bg-surface text-error font-label text-label-lg hover:bg-error-container transition-colors duration-state-change">
+                Cancel Booking
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Booking 3: Cancelled -->
+        <article class="booking-row bg-surface border border-border rounded-lg p-lg flex flex-col lg:flex-row lg:items-center justify-between gap-lg opacity-85">
+          <div class="flex flex-col gap-sm">
+            <div class="flex flex-wrap items-center gap-sm">
+              <span class="inline-flex items-center px-sm py-xs rounded-sm bg-error-container text-on-error-container font-label text-label-sm">Cancelled</span>
+              <span class="text-label-sm text-text-secondary tabular-nums">Ref: EVL-88730</span>
+              <span class="text-label-sm text-text-secondary">· Booked Sep 22, 2026</span>
+            </div>
+            <h2 class="font-headline text-title-md text-on-surface">Modernist Timber &amp; Brick Walking Tour</h2>
+            <div class="flex flex-wrap items-center gap-md text-body-sm text-text-secondary">
+              <span class="inline-flex items-center gap-xs">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_today</span>
+                Sat, Oct 31, 2026 · 9:30 AM
+              </span>
+              <span class="inline-flex items-center gap-xs">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                Civic Pavilion Courtyard, Portland
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center gap-lg pt-md lg:pt-0 border-t lg:border-t-0 border-border">
+            <div class="flex items-center gap-lg">
+              <div>
+                <p class="text-label-sm text-text-secondary">Tickets</p>
+                <p class="font-label text-label-lg text-on-surface tabular-nums">2 tickets</p>
+              </div>
+              <div>
+                <p class="text-label-sm text-text-secondary">Total</p>
+                <p class="font-headline text-title-md text-on-surface tabular-nums">$56.00</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-sm">
+              <a href="../event-details/EventDetails.html" class="inline-flex items-center justify-center px-md py-sm rounded border border-border bg-surface text-on-surface font-label text-label-lg hover:bg-surface-muted transition-colors duration-state-change">
+                View Details
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Loading Skeleton State -->
+      <div id="bookings-loading" class="hidden flex flex-col gap-md">
+        <div class="bg-surface border border-border rounded-lg p-lg animate-pulse flex flex-col gap-md">
+          <div class="h-[18px] w-[180px] bg-surface-muted rounded"></div>
+          <div class="h-[24px] w-[320px] bg-surface-muted rounded"></div>
+          <div class="h-[16px] w-[260px] bg-surface-muted rounded"></div>
+        </div>
+        <div class="bg-surface border border-border rounded-lg p-lg animate-pulse flex flex-col gap-md">
+          <div class="h-[18px] w-[180px] bg-surface-muted rounded"></div>
+          <div class="h-[24px] w-[280px] bg-surface-muted rounded"></div>
+          <div class="h-[16px] w-[240px] bg-surface-muted rounded"></div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="bookings-empty" class="hidden bg-surface border border-border rounded-lg p-2xl text-center flex flex-col items-center gap-md">
+        <div class="w-[48px] h-[48px] rounded-full bg-surface-muted text-on-surface-muted flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">confirmation_number</span>
+        </div>
+        <div class="flex flex-col gap-xs max-w-md">
+          <h2 class="font-headline text-headline-md text-on-surface">You have no bookings yet</h2>
+          <p class="text-body-md text-text-secondary">When you reserve tickets for an upcoming event, your confirmation and entry details will appear here.</p>
+        </div>
+        <a href="../event-discovery/EventDiscovery.html" class="inline-flex items-center justify-center px-lg py-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover">
+          Explore Events
+        </a>
+      </div>
+    </main>
+
+    <!-- Cancellation Confirmation Dialog -->
+    <dialog id="cancel-dialog" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="cancel-dialog-title" class="w-full max-w-md bg-surface border border-border rounded-lg p-lg backdrop:bg-on-surface/40">
+      <div class="flex flex-col gap-md">
+        <header>
+          <h2 id="cancel-dialog-title" class="font-headline text-headline-md text-on-surface">Cancel this booking?</h2>
+        </header>
+        <p class="text-body-md text-text-secondary">
+          Your reserved seats will be released immediately and this booking will be marked as cancelled. This action cannot be undone.
+        </p>
+        <footer class="flex items-center justify-end gap-sm pt-sm">
+          <button type="button" id="cancel-dialog-keep" class="px-md py-sm rounded border border-border bg-surface text-on-surface font-label text-label-lg hover:bg-surface-muted">
+            Keep Booking
+          </button>
+          <button type="button" id="cancel-dialog-confirm" class="px-md py-sm rounded bg-error text-on-error font-label text-label-lg hover:opacity-90">
+            Yes, Cancel Booking
+          </button>
+        </footer>
+      </div>
+    </dialog>
+  </div>
+
+  <script>
+    (function () {
+      const dialog = document.getElementById('cancel-dialog');
+      const successBanner = document.getElementById('cancel-success-banner');
+      let targetRow = null;
+
+      document.querySelectorAll('.cancel-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          targetRow = btn.closest('.booking-row');
+          dialog.showModal();
+        });
+      });
+
+      document.getElementById('cancel-dialog-keep').addEventListener('click', () => dialog.close());
+      document.getElementById('cancel-dialog-confirm').addEventListener('click', () => {
+        if (targetRow) {
+          const badge = targetRow.querySelector('.status-badge');
+          if (badge) {
+            badge.className = 'status-badge inline-flex items-center px-sm py-xs rounded-sm bg-error-container text-on-error-container font-label text-label-sm';
+            badge.textContent = 'Cancelled';
+          }
+          const btn = targetRow.querySelector('.cancel-trigger');
+          if (btn) btn.remove();
+          targetRow.classList.add('opacity-85');
+        }
+        dialog.close();
+        successBanner.classList.remove('hidden');
+      });
+
+      document.getElementById('dismiss-success').addEventListener('click', () => successBanner.classList.add('hidden'));
+
+      document.querySelectorAll('.view-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.view-btn').forEach((b) => {
+            b.className = 'view-btn px-sm py-xs rounded-sm text-label-sm font-label text-text-secondary hover:bg-surface-muted';
+          });
+          btn.className = 'view-btn px-sm py-xs rounded-sm text-label-sm font-label bg-primary text-on-primary';
+
+          const v = btn.dataset.view;
+          document.getElementById('bookings-list').classList.toggle('hidden', v !== 'list');
+          document.getElementById('bookings-loading').classList.toggle('hidden', v !== 'loading');
+          document.getElementById('bookings-empty').classList.toggle('hidden', v !== 'empty');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

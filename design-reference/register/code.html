@@ -1,0 +1,241 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — Evently</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#253C35',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#354D43',
+        'secondary': '#354D43',
+        'on-secondary': '#FFFFFF',
+        'accent': '#D9A66C',
+        'on-accent': '#252923',
+        'background': '#F7F6F1',
+        'on-background': '#252923',
+        'surface': '#FFFFFF',
+        'on-surface': '#252923',
+        'surface-muted': '#EFEEE7',
+        'on-surface-muted': '#252923',
+        'text-secondary': '#77766E',
+        'border': '#E7E4DC',
+        'border-strong': '#C7C7C2',
+        'success': '#47785C',
+        'on-success': '#FFFFFF',
+        'success-container': '#EAF2ED',
+        'on-success-container': '#253C35',
+        'error': '#B6534B',
+        'on-error': '#FFFFFF',
+        'error-container': '#F9ECEB',
+        'on-error-container': '#7A2E28',
+        'warning': '#C28B43',
+        'on-warning': '#252923',
+        'warning-container': '#FAF2E6',
+        'on-warning-container': '#5C3D14',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-editorial': ['34px', { lineHeight: '42px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-editorial-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Playfair+Display:ital,wght@0,500..700;1,500..700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Minimal Header -->
+    <header class="bg-surface border-b border-border">
+      <div class="max-w-[1200px] mx-auto px-md md:px-lg h-[68px] flex items-center justify-between">
+        <a href="../event-discovery/EventDiscovery.html" class="flex items-center gap-sm text-primary">
+          <span class="w-[28px] h-[28px] rounded bg-primary text-on-primary flex items-center justify-center font-display text-title-md">E</span>
+          <span class="font-display text-headline-md text-primary tracking-tight">Evently</span>
+        </a>
+        <a href="../event-discovery/EventDiscovery.html" class="font-label text-label-lg text-text-secondary hover:text-on-surface transition-colors duration-state-change">
+          Explore Events
+        </a>
+      </div>
+    </header>
+
+    <!-- Centered Registration Card -->
+    <main class="flex-1 flex items-center justify-center px-md py-2xl">
+      <div class="w-full max-w-[460px] bg-surface border border-border rounded-lg p-lg md:p-xl flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <h1 class="font-display text-headline-editorial-mobile text-on-surface">Create your account</h1>
+          <p class="text-body-md text-text-secondary">Join Evently to book tickets and keep track of your upcoming experiences.</p>
+        </div>
+
+        <form id="register-form" class="flex flex-col gap-md" novalidate>
+          <!-- Full Name -->
+          <label class="flex flex-col gap-xs w-full">
+            <span class="font-label text-label-lg text-on-surface">Full name</span>
+            <input id="reg-name" type="text" required autocomplete="name" placeholder="Clara Vance" class="w-full rounded border border-border bg-surface px-md py-sm text-body-md text-on-surface placeholder:text-text-secondary focus:border-primary focus:ring-1 focus:ring-primary">
+            <span id="name-error" class="hidden text-body-sm text-error" role="alert">Please enter your full name.</span>
+          </label>
+
+          <!-- Email -->
+          <label class="flex flex-col gap-xs w-full">
+            <span class="font-label text-label-lg text-on-surface">Email address</span>
+            <input id="reg-email" type="email" required autocomplete="email" placeholder="clara.vance@meadowmail.org" class="w-full rounded border border-border bg-surface px-md py-sm text-body-md text-on-surface placeholder:text-text-secondary focus:border-primary focus:ring-1 focus:ring-primary">
+            <span id="reg-email-error" class="hidden text-body-sm text-error" role="alert">Please enter a valid email address.</span>
+          </label>
+
+          <!-- Password -->
+          <div class="flex flex-col gap-xs w-full">
+            <label for="reg-password" class="font-label text-label-lg text-on-surface">Password</label>
+            <div class="relative flex items-center">
+              <input id="reg-password" type="password" required minlength="8" placeholder="At least 8 characters" class="w-full rounded border border-border bg-surface pl-md pr-[44px] py-sm text-body-md text-on-surface placeholder:text-text-secondary focus:border-primary focus:ring-1 focus:ring-primary">
+              <button type="button" class="toggle-vis absolute right-sm w-[32px] h-[32px] rounded-sm flex items-center justify-center text-text-secondary hover:text-on-surface" data-target="reg-password" aria-label="Show password">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            <span id="reg-pass-error" class="hidden text-body-sm text-error" role="alert">Password must be at least 8 characters.</span>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="flex flex-col gap-xs w-full">
+            <label for="reg-confirm" class="font-label text-label-lg text-on-surface">Confirm password</label>
+            <div class="relative flex items-center">
+              <input id="reg-confirm" type="password" required placeholder="Re-enter your password" class="w-full rounded border border-border bg-surface pl-md pr-[44px] py-sm text-body-md text-on-surface placeholder:text-text-secondary focus:border-primary focus:ring-1 focus:ring-primary">
+              <button type="button" class="toggle-vis absolute right-sm w-[32px] h-[32px] rounded-sm flex items-center justify-center text-text-secondary hover:text-on-surface" data-target="reg-confirm" aria-label="Show password">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            <span id="reg-confirm-error" class="hidden text-body-sm text-error" role="alert">Passwords do not match.</span>
+          </div>
+
+          <button type="submit" id="reg-submit" class="mt-xs w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+            <span id="reg-spinner" class="hidden w-[16px] h-[16px] border-2 border-on-primary border-t-transparent rounded-full animate-spin" aria-hidden="true"></span>
+            <span id="reg-btn-text">Create Account</span>
+          </button>
+        </form>
+
+        <div class="pt-md border-t border-border text-center">
+          <p class="text-body-md text-text-secondary">
+            Already have an account?
+            <a href="../login/Login.html" class="font-label text-primary hover:underline ml-xs">Login</a>
+          </p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.toggle-vis').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const input = document.getElementById(btn.dataset.target);
+          const icon = btn.querySelector('.material-symbols-outlined');
+          const isPass = input.type === 'password';
+          input.type = isPass ? 'text' : 'password';
+          icon.textContent = isPass ? 'visibility_off' : 'visibility';
+        });
+      });
+
+      const form = document.getElementById('register-form');
+      const nameInput = document.getElementById('reg-name');
+      const emailInput = document.getElementById('reg-email');
+      const passInput = document.getElementById('reg-password');
+      const confirmInput = document.getElementById('reg-confirm');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let valid = true;
+
+        if (!nameInput.value.trim()) {
+          document.getElementById('name-error').classList.remove('hidden');
+          valid = false;
+        } else {
+          document.getElementById('name-error').classList.add('hidden');
+        }
+
+        if (!emailInput.value || !emailInput.value.includes('@')) {
+          document.getElementById('reg-email-error').classList.remove('hidden');
+          valid = false;
+        } else {
+          document.getElementById('reg-email-error').classList.add('hidden');
+        }
+
+        if ((passInput.value || '').length < 8) {
+          document.getElementById('reg-pass-error').classList.remove('hidden');
+          valid = false;
+        } else {
+          document.getElementById('reg-pass-error').classList.add('hidden');
+        }
+
+        if (confirmInput.value !== passInput.value || !confirmInput.value) {
+          document.getElementById('reg-confirm-error').classList.remove('hidden');
+          valid = false;
+        } else {
+          document.getElementById('reg-confirm-error').classList.add('hidden');
+        }
+
+        if (!valid) return;
+
+        document.getElementById('reg-submit').disabled = true;
+        document.getElementById('reg-spinner').classList.remove('hidden');
+        document.getElementById('reg-btn-text').textContent = 'Creating account...';
+        setTimeout(() => {
+          window.location.href = '../event-discovery/EventDiscovery.html';
+        }, 700);
+      });
+    })();
+  </script>
+
+
+</body></html>
