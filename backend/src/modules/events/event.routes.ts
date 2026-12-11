@@ -2,10 +2,15 @@ import { Router } from 'express';
 import { parseId } from '../../lib/ids.js';
 import { validate } from '../../lib/validate.js';
 import { requireAdmin } from '../../middleware/auth.js';
+import { bookSchema } from '../bookings/booking.schema.js';
+import type { createBookingService } from '../bookings/booking.service.js';
 import { addSeatsSchema, createEventSchema, searchSchema, updateEventSchema } from './event.schema.js';
 import type { createEventService } from './event.service.js';
 
-export function eventRoutes(service: ReturnType<typeof createEventService>) {
+export function eventRoutes(
+  service: ReturnType<typeof createEventService>,
+  bookings: ReturnType<typeof createBookingService>,
+) {
   const router = Router();
   const id = (raw: unknown) => parseId(raw, 'Event');
 
@@ -20,6 +25,12 @@ export function eventRoutes(service: ReturnType<typeof createEventService>) {
 
   router.get('/:id', async (req, res) => {
     res.json({ event: await service.get(id(req.params.id)) });
+  });
+
+  router.post('/:id/book', async (req, res) => {
+    const eventId = id(req.params.id);
+    const { tickets } = validate(bookSchema, req.body);
+    res.status(201).json({ booking: await bookings.book(req.user!.id, eventId, tickets) });
   });
 
   router.post('/', requireAdmin, async (req, res) => {
