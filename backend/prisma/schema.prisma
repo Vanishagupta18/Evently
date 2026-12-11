@@ -1,0 +1,9 @@
+// Models are added module by module, each with its own migration.
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
