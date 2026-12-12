@@ -16,16 +16,18 @@ export function createAdminService(db: Db, clock: () => Date) {
 
     async overview() {
       const now = clock();
-      const [events, totalBookings, bookingsLast7Days] = await Promise.all([
+      const [events, totalBookings, bookingsLast7Days, sold] = await Promise.all([
         activeEvents(),
         db.booking.count(),
         db.booking.count({ where: { bookedAt: { gte: new Date(now.getTime() - 7 * DAY) } } }),
+        db.booking.aggregate({ where: { status: 'CONFIRMED' }, _sum: { tickets: true } }),
       ]);
       const upcoming = events.filter((event) => event.startsAt > now);
       return {
         totalEvents: events.length,
         categories: new Set(events.map((event) => event.category)).size,
         totalBookings,
+        ticketsSold: sold._sum.tickets ?? 0,
         bookingsLast7Days,
         upcomingEvents: upcoming.length,
         upcomingNext30Days: upcoming.filter((e) => e.startsAt.getTime() <= now.getTime() + 30 * DAY).length,

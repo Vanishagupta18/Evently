@@ -18,13 +18,14 @@ export function OverviewPage() {
         const [overview, events] = data!;
         const metrics = [
           ['Total Events', overview.totalEvents, `Across ${overview.categories} ${overview.categories === 1 ? 'category' : 'categories'}`],
-          ['Total Bookings', overview.totalBookings, `${overview.bookingsLast7Days} in the last 7 days`],
           ['Upcoming Events', overview.upcomingEvents, `${plural(overview.upcomingNext30Days, 'event')} in the next 30 days`],
+          ['Total Bookings', overview.totalBookings, `${overview.bookingsLast7Days} in the last 7 days`],
+          ['Tickets Sold', overview.ticketsSold, 'Confirmed bookings only'],
           ['Available Seats', overview.availableSeats, `Out of ${overview.totalCapacity} upcoming capacity`],
         ] as const;
         return (
           <>
-            <section aria-label="Summary metrics" className="grid grid-cols-1 gap-md sm:grid-cols-2 lg:grid-cols-4">
+            <section aria-label="Summary metrics" className="grid grid-cols-1 gap-md sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
               {metrics.map(([label, value, note]) => (
                 <article key={label} className={`${panel} flex flex-col gap-xs p-lg`}>
                   <p className="font-label text-label-sm text-text-secondary">{label}</p>

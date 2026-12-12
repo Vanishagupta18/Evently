@@ -5,9 +5,12 @@ import { Icon } from '../ui/Icon';
 import { Logo } from './Logo';
 import { UserChip } from './UserChip';
 
+const NEW_EVENT = '/admin/events/new';
+
 const nav = [
   { to: '/admin', label: 'Overview', icon: 'dashboard' },
   { to: '/admin/events', label: 'Manage Events', icon: 'event' },
+  { to: NEW_EVENT, label: 'Add New Event', icon: 'add_circle' },
   { to: '/admin/bookings', label: 'Bookings', icon: 'confirmation_number' },
 ];
 
@@ -29,7 +32,11 @@ export function AdminLayout() {
     setOpen(false);
   }, [pathname]);
   const { title, back } = pageFor(pathname);
-  const active = (to: string) => (to === '/admin' ? pathname === to : pathname.startsWith(to));
+  const active = (to: string) => {
+    if (to === '/admin') return pathname === to;
+    if (to === '/admin/events') return pathname.startsWith(to) && pathname !== NEW_EVENT;
+    return pathname.startsWith(to);
+  };
 
   return (
     <div className="flex min-h-screen flex-col lg:flex-row">

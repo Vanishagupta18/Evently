@@ -49,6 +49,7 @@ export interface Overview {
   totalEvents: number;
   categories: number;
   totalBookings: number;
+  ticketsSold: number;
   bookingsLast7Days: number;
   upcomingEvents: number;
   upcomingNext30Days: number;
