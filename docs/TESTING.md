@@ -3,7 +3,7 @@
 ```powershell
 docker compose up -d
 cd backend; npm ci; npm test          # 108 integration tests on a real PostgreSQL (evently_test)
-cd ..\frontend; npm ci; npm test      # 47 component and logic tests
+cd ..\frontend; npm ci; npm test      # 49 component and logic tests
 ```
 
 Backend tests rebuild `evently_test` from the migration files and refuse to run against a

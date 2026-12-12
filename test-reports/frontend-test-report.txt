@@ -2,8 +2,8 @@
  RUN  v4.1.12 /home/claude/work/repo/frontend
 
 
- Test Files  8 passed (8)
-      Tests  47 passed (47)
-   Start at  13:52:36
-   Duration  5.49s (transform 328ms, setup 651ms, import 717ms, tests 1.61s, environment 1.82s)
+ Test Files  9 passed (9)
+      Tests  49 passed (49)
+   Start at  17:02:11
+   Duration  5.69s (transform 319ms, setup 656ms, import 764ms, tests 1.66s, environment 1.89s)
 

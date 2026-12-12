@@ -25,6 +25,15 @@ Sign in as the admin from `.env` (`ADMIN_EMAIL` / `ADMIN_PASSWORD`) for the admi
 If the `evently_test` database is missing (the Docker volume pre-dates it), run
 `docker compose exec db psql -U evently -c "CREATE DATABASE evently_test"`.
 
+## Reviewing the app
+
+1. Start the database, API and frontend as above, and open http://localhost:5173.
+2. **Customer:** click Register, create an account, then browse, book and cancel.
+3. **Admin:** log out, then log in with `ADMIN_EMAIL` and `ADMIN_PASSWORD` from `backend/.env`
+   (`admin@evently.local` and whatever password you chose before running `npm run db:seed`).
+   An admin sees an **Admin Dashboard** button in the top navigation, which opens `/admin`.
+   Registering on the website always creates a customer, never an admin.
+
 ## Admin dashboard
 
 Open `/admin` after signing in as the seeded admin. The sidebar has Overview, Manage Events, Add New Event,
