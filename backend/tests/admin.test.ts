@@ -2,11 +2,12 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { api, bearer, createEvent, db, loginAdmin, registerCustomer, resetDatabase } from './helpers/app.js';
 
 let admin: string;
+let clara: Awaited<ReturnType<typeof registerCustomer>>;
 
 beforeEach(async () => {
   await resetDatabase();
   admin = (await loginAdmin()).token;
-  const clara = await registerCustomer();
+  clara = await registerCustomer();
   const upcoming = await createEvent(admin, { code: 'UP', startsAt: '2027-01-20T10:00:00Z' });
   await createEvent(admin, { code: 'PAST', startsAt: '2027-01-01T10:00:00Z' });
   const removed = await createEvent(admin, { code: 'GONE' });
@@ -31,12 +32,22 @@ describe('administrator views', () => {
       totalEvents: 2,
       categories: 1,
       totalBookings: 1,
+      ticketsSold: 2,
       bookingsLast7Days: 1,
       upcomingEvents: 1,
       upcomingNext30Days: 1,
       availableSeats: 18,
       totalCapacity: 20,
     });
+  });
+
+  it('does not count cancelled bookings as tickets sold', async () => {
+    const mine = await api().get('/api/bookings/me').set(bearer(clara.token));
+    await api().post(`/api/bookings/${mine.body.bookings[0].id}/cancel`).set(bearer(clara.token)).expect(200);
+
+    const res = await get('/api/admin/overview');
+
+    expect(res.body).toMatchObject({ totalBookings: 1, ticketsSold: 0, availableSeats: 20 });
   });
 
   it('lists all bookings with the customer name', async () => {
