@@ -1,0 +1,6 @@
+jazz cards 1
+cancel API status 200
+cancel buttons left 0
+customer blocked from admin ok
+duplicate code shown ok
+page errors []

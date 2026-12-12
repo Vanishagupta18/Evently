@@ -4,15 +4,15 @@
 
 
  Test Files  6 passed (6)
-      Tests  107 passed (107)
-   Start at  11:52:23
-   Duration  18.73s (transform 330ms, setup 0ms, import 1.84s, tests 16.11s, environment 0ms)
+      Tests  108 passed (108)
+   Start at  13:52:15
+   Duration  20.42s (transform 237ms, setup 0ms, import 1.99s, tests 17.49s, environment 0ms)
 
  % Coverage report from v8
 -------------------|---------|----------|---------|---------|-------------------
 File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
 -------------------|---------|----------|---------|---------|-------------------
-All files          |   93.81 |    86.61 |   96.62 |   95.06 |                   
+All files          |   93.81 |    86.82 |   96.62 |   95.06 |                   
  src               |   60.86 |    28.57 |      25 |      70 |                   
   app.ts           |    87.5 |       50 |      50 |     100 | 27-30             
   config.ts        |       0 |        0 |       0 |       0 | 3-18              
@@ -30,7 +30,7 @@ All files          |   93.81 |    86.61 |   96.62 |   95.06 |
 
 =============================== Coverage summary ===============================
 Statements   : 93.81% ( 258/275 )
-Branches     : 86.61% ( 110/127 )
+Branches     : 86.82% ( 112/129 )
 Functions    : 96.62% ( 86/89 )
 Lines        : 95.06% ( 231/243 )
 ================================================================================

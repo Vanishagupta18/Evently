@@ -21,7 +21,7 @@ Times are ISO 8601 with an offset in requests, and UTC (`...Z`) in responses.
 | GET `/bookings/me` | user | The caller's bookings, newest first, with `canCancel`. |
 | GET `/bookings/:id` | owner | One booking. 403 for others. |
 | POST `/bookings/:id/cancel` | owner | Cancel before the event starts. 409 if already cancelled or started. Returns the seats. |
-| GET `/admin/overview`, `/admin/events`, `/admin/bookings` | admin | Read-only views for the admin screens. |
+| GET `/admin/overview`, `/admin/events`, `/admin/bookings` | admin | Read-only views for the admin screens. `/admin/overview` returns `totalEvents, categories, totalBookings, ticketsSold, bookingsLast7Days, upcomingEvents, upcomingNext30Days, availableSeats, totalCapacity`. `ticketsSold` counts confirmed bookings only. |
 
 ## Design decisions
 

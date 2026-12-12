@@ -21,9 +21,40 @@ npm ci
 npm run dev                # app on http://localhost:5173
 ```
 
-Sign in as the admin from `.env` for the admin area, or register for a customer account.
+Sign in as the admin from `.env` (`ADMIN_EMAIL` / `ADMIN_PASSWORD`) for the admin area, or register for a customer account.
 If the `evently_test` database is missing (the Docker volume pre-dates it), run
 `docker compose exec db psql -U evently -c "CREATE DATABASE evently_test"`.
+
+## Admin dashboard
+
+Open `/admin` after signing in as the seeded admin. The sidebar has Overview, Manage Events, Add New Event,
+Bookings and Logout.
+
+- **Overview:** Total Events, Upcoming Events, Total Bookings, Tickets Sold (confirmed bookings only) and
+  Available Seats (upcoming events), all counted from the database. No revenue figures are shown.
+- **Manage Events:** search by name, code or venue; filter by category and status (Open, Low Seats, Sold Out,
+  Started); sort by date, name or price; 10 events per page. Each row has Add Seats, Edit and Delete.
+- **Add and edit events:** validated form; duplicate event codes are rejected. Capacity cannot drop below the
+  tickets already booked.
+- **Delete:** asks for confirmation and is a soft delete. Bookings are kept and the event disappears from
+  discovery.
+- **Add Seats:** whole numbers of 1 or more; concurrent requests are serialised by a row lock.
+- **Access control:** every `/api/admin/*` route and every event-changing route checks the JWT and then the
+  user's role in the database (401 without a token, 403 for customers). The admin pages are also guarded in
+  the browser, but the server is what enforces it.
+- **Admin account:** there is no sign-up for admins. `npm run db:seed` creates the first admin from
+  `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `backend/.env`, which is ignored by Git.
+
+## Troubleshooting on Windows
+
+- **`npm ci` fails with `ERR_SSL_DECRYPTION_FAILED_OR_BAD_RECORD_MAC` or `ERR_SSL_CIPHER_OPERATION_FAILED`:**
+  the connection to the registry is being corrupted, often by antivirus HTTPS scanning, a VPN or a flaky
+  network driver. Certificate checks stay on. Try
+  `$env:NODE_OPTIONS = "--tls-max-v1.2"` in that PowerShell window and repeat `npm ci`; each attempt keeps the
+  packages it already downloaded and verified.
+- **`P1000 Authentication failed` from Prisma while Docker is running:** another PostgreSQL on the machine is
+  using port 5432. Check with `Get-NetTCPConnection -LocalPort 5432 -State Listen`, stop that service
+  (administrator PowerShell, `Stop-Service <name>`), then run `docker compose restart db`.
 
 Tests: see `docs/TESTING.md`. API: `docs/API.md`. Deployment: `docs/DEPLOYMENT.md`.
 
