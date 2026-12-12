@@ -15,6 +15,7 @@ export function CustomerLayout() {
   const { user, signOut } = useAuth();
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  const isAdmin = user?.role === 'ADMIN';
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
@@ -33,6 +34,11 @@ export function CustomerLayout() {
             ))}
           </nav>
           <div className="hidden items-center gap-sm md:flex">
+            {isAdmin && (
+              <Link to="/admin" className={button('primary', 'sm')}>
+                <Icon name="dashboard" className="text-[18px]" /><span>Admin Dashboard</span>
+              </Link>
+            )}
             {user ? <UserChip logout /> : (
               <>
                 <Link to="/login" className={button('secondary')}>Login</Link>
@@ -53,6 +59,11 @@ export function CustomerLayout() {
                 {label}
               </NavLink>
             ))}
+            {isAdmin && (
+              <Link to="/admin" className={button('primary')}>
+                <Icon name="dashboard" className="text-[18px]" /><span>Admin Dashboard</span>
+              </Link>
+            )}
             {user && <button type="button" onClick={signOut} className={button('secondary')}>Logout</button>}
           </div>
         )}
@@ -70,7 +81,7 @@ export function CustomerLayout() {
           </div>
           <div className="flex flex-wrap items-center gap-lg text-body-sm text-text-secondary">
             {links.map(({ to, label }) => <Link key={to} to={to} className="hover:text-on-surface">{label}</Link>)}
-            {user?.role === 'ADMIN' && <Link to="/admin" className="hover:text-on-surface">Organizer Portal</Link>}
+            {isAdmin && <Link to="/admin" className="hover:text-on-surface">Admin Dashboard</Link>}
             <span>© {new Date().getFullYear()} Evently</span>
           </div>
         </div>
