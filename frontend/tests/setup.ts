@@ -7,3 +7,6 @@ afterEach(() => {
   localStorage.clear();
   vi.restoreAllMocks();
 });
+
+// jsdom does not implement scrolling.
+window.scrollTo = () => {};
