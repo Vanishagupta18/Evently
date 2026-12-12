@@ -25,7 +25,9 @@ export function AdminLayout() {
   const { signOut } = useAuth();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
   const { title, back } = pageFor(pathname);
   const active = (to: string) => (to === '/admin' ? pathname === to : pathname.startsWith(to));
 

@@ -15,7 +15,9 @@ export function CustomerLayout() {
   const { user, signOut } = useAuth();
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
   return (
     <div className="flex min-h-screen flex-col">
