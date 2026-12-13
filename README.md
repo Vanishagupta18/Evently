@@ -1,3 +1,33 @@
+# Reviewing Evently
+
+| | |
+| --- | --- |
+| **Live application** | _Not deployed yet. The URL will be added here: `https://<website-url>`_ |
+| **API** | _`https://<api-url>/`, with `/health` for a status check._ Locally: http://localhost:4000 |
+| **Administrator dashboard** | `<website-url>/admin`. Locally: http://localhost:5173/admin. Direct login page: `/admin/login` |
+| **Demo administrator email** | `demo-admin@evently.example` (the `ADMIN_EMAIL` used when seeding the demo database) |
+| **Demo administrator password** | Set as `ADMIN_PASSWORD` when seeding the demo database. It is a dedicated password for this demo only and is shared with reviewers separately, never committed. |
+
+**How to look around**
+
+1. Open the website. Events can be browsed without an account.
+2. **Customer:** choose **Register**, create an account with any email and a password of 8 or more characters,
+   then book tickets, open **My Bookings** and cancel a booking.
+3. **Administrator:** choose **Admin Access** in the header (or go to `/admin/login`) and sign in with the demo
+   administrator. When signed in as an administrator, an **Admin Dashboard** button appears in the header.
+
+**What a customer can do:** browse and search upcoming events (filter by category, dates and price), read event
+details, book tickets, see a booking reference, view their bookings and cancel a booking before the event starts.
+
+**What an administrator can do:** see overview figures (events, upcoming events, bookings, tickets sold, available
+seats), search, filter, sort and page through events, create, edit and delete events, add seats, and view all bookings.
+
+**Access rules:** registering never creates an administrator, so the seeded administrator account is required to
+see the admin area. Every administrator action is also checked on the server, so opening an admin address without
+an administrator login does not work. The demo environment should hold no sensitive data.
+
+---
+
 # Evently
 
 Event ticket booking system: React and TypeScript frontend, Express and PostgreSQL backend.
@@ -24,15 +54,6 @@ npm run dev                # app on http://localhost:5173
 Sign in as the admin from `.env` (`ADMIN_EMAIL` / `ADMIN_PASSWORD`) for the admin area, or register for a customer account.
 If the `evently_test` database is missing (the Docker volume pre-dates it), run
 `docker compose exec db psql -U evently -c "CREATE DATABASE evently_test"`.
-
-## Reviewing the app
-
-1. Start the database, API and frontend as above, and open http://localhost:5173.
-2. **Customer:** click Register, create an account, then browse, book and cancel.
-3. **Admin:** log out, then log in with `ADMIN_EMAIL` and `ADMIN_PASSWORD` from `backend/.env`
-   (`admin@evently.local` and whatever password you chose before running `npm run db:seed`).
-   An admin sees an **Admin Dashboard** button in the top navigation, which opens `/admin`.
-   Registering on the website always creates a customer, never an admin.
 
 ## Admin dashboard
 

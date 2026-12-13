@@ -1,0 +1,24 @@
+PASS  registration signs the new customer in and shows events
+PASS  event pictures load
+PASS  customer sees no admin button
+PASS  search narrows the list
+PASS  category filter narrows the list
+PASS  reset restores the full list
+PASS  details page shows the picture and description
+PASS  quantity 0 is rejected
+PASS  more tickets than seats is rejected
+PASS  quantity stepper and total update
+PASS  booking reference is shown
+PASS  available seats fell by exactly the tickets booked
+PASS  My Bookings lists the booking as confirmed
+PASS  cancelled booking is marked cancelled and cannot be cancelled again
+PASS  seats are restored exactly once
+PASS  cancelling a second time is refused by the API
+PASS  booking details page shows the cancelled booking
+PASS  sold-out card has its Book button disabled
+PASS  sold-out details page offers no booking
+PASS  logging out and back in works
+PASS  on a phone, pictures load and nothing overflows sideways
+PASS  no page errors, console errors, failed requests or 5xx responses
+
+22 of 22 checks passed

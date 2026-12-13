@@ -1,0 +1,35 @@
+PASS  visitor sees events and every picture loads
+PASS  header offers Login, Register and Admin Access
+PASS  event details readable by a visitor, who is asked to log in to book
+PASS  visitor is sent to the login page from My Bookings
+PASS  visitor opening an admin address is sent to the administrator login
+PASS  a customer account is refused on the administrator login and not signed in
+PASS  administrator login opens the dashboard
+PASS  overview shows the five required cards
+PASS  Tickets Sold equals the figure from the database
+PASS  table has name, code, venue, category, date, price, seats, status and actions
+PASS  events are paged ten at a time
+PASS  Next moves to the second page
+PASS  status filter shows only sold-out events
+PASS  search by event code finds one event
+PASS  sorting by price, high to low, orders the rows
+PASS  created event appears in the list without a manual refresh
+PASS  edit form is prefilled
+PASS  edit is saved
+PASS  adding 5 seats raises capacity 40 to 45
+PASS  zero seats is rejected with a message
+PASS  cancelling the delete confirmation keeps the event
+PASS  confirmed delete removes the event from the list
+PASS  deleted event is gone from public discovery
+PASS  bookings page lists bookings
+PASS  customer header has no Admin Dashboard button
+PASS  customer opening /admin is sent back to the events page
+PASS  API: customer gets 403 on admin overview
+PASS  API: customer gets 403 creating an event
+PASS  API: no token gets 401 on admin overview
+PASS  API: no token gets 401 on adding seats
+PASS  mobile menu offers Login, Register and Admin Access to a visitor
+PASS  mobile menu offers Admin Dashboard to an administrator
+PASS  no page errors, console errors, failed requests or 5xx responses
+
+33 of 33 checks passed
