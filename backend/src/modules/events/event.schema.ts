@@ -17,6 +17,26 @@ const capacity = z
   .min(0, 'Seats cannot be negative')
   .max(MAX_INT, 'Too many seats');
 
+/** Absolute http(s) URLs, or a path on the website itself such as /events/quartet.svg. */
+function isSafeImageUrl(value: string) {
+  if (/\s/.test(value)) return false;
+  if (value.startsWith('/')) return !value.startsWith('//') && !value.includes('\\');
+  try {
+    const { protocol } = new URL(value);
+    return protocol === 'https:' || protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
+const imageUrl = z
+  .string('Image URL must be text')
+  .trim()
+  .max(2048, 'Image URL is too long')
+  .nullable()
+  .transform((value) => value || null)
+  .refine((value) => value === null || isSafeImageUrl(value), 'Image URL must start with https://, http:// or /');
+
 const fields = {
   code: text('Event code', 40).toUpperCase(),
   name: text('Event name', 200),
@@ -31,8 +51,8 @@ const fields = {
   capacity,
 };
 
-export const createEventSchema = z.object({ ...fields, description: fields.description.default('') });
-export const updateEventSchema = z.object(fields).partial();
+export const createEventSchema = z.object({ ...fields, description: fields.description.default(''), imageUrl: imageUrl.optional() });
+export const updateEventSchema = z.object({ ...fields, imageUrl }).partial();
 
 export const addSeatsSchema = z.object({
   seats: z.number('Seats must be a number').int('Seats must be a whole number').min(1, 'Add at least 1 seat').max(MAX_INT, 'Too many seats'),

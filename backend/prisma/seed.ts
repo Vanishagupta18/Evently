@@ -21,7 +21,14 @@ async function main() {
     });
 
     for (const { daysAhead, utcTime, sold, ...event } of sampleEvents) {
-      if (await db.event.findUnique({ where: { code: event.code } })) continue;
+      const existing = await db.event.findUnique({ where: { code: event.code } });
+      if (existing) {
+        // Earlier versions linked temporary remote images. Repair those, but never replace an image an admin chose.
+        if (!existing.imageUrl || existing.imageUrl.includes('googleusercontent.com')) {
+          await db.event.update({ where: { id: existing.id }, data: { imageUrl: event.imageUrl } });
+        }
+        continue;
+      }
 
       const startsAt = new Date();
       startsAt.setUTCDate(startsAt.getUTCDate() + daysAhead);

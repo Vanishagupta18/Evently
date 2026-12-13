@@ -7,12 +7,11 @@ import type { createBookingService } from '../bookings/booking.service.js';
 import { addSeatsSchema, createEventSchema, searchSchema, updateEventSchema } from './event.schema.js';
 import type { createEventService } from './event.service.js';
 
-export function eventRoutes(
-  service: ReturnType<typeof createEventService>,
-  bookings: ReturnType<typeof createBookingService>,
-) {
+const id = (raw: unknown) => parseId(raw, 'Event');
+
+/** Read-only and open to visitors, so the event list can be browsed before logging in. */
+export function publicEventRoutes(service: ReturnType<typeof createEventService>) {
   const router = Router();
-  const id = (raw: unknown) => parseId(raw, 'Event');
 
   router.get('/', async (_req, res) => {
     res.json({ events: await service.findUpcoming() });
@@ -26,6 +25,16 @@ export function eventRoutes(
   router.get('/:id', async (req, res) => {
     res.json({ event: await service.get(id(req.params.id)) });
   });
+
+  return router;
+}
+
+/** Everything that books or changes data. The caller must mount this behind authentication. */
+export function eventRoutes(
+  service: ReturnType<typeof createEventService>,
+  bookings: ReturnType<typeof createBookingService>,
+) {
+  const router = Router();
 
   router.post('/:id/book', async (req, res) => {
     const eventId = id(req.params.id);
