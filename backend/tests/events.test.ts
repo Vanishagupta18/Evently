@@ -223,3 +223,47 @@ describe('deleting events', () => {
     expect((await post(eventInput())).status).toBe(409);
   });
 });
+
+describe('event images', () => {
+  const create = (body: Record<string, unknown>) => post(eventInput(body));
+
+  it('has no image unless one is given, and treats a blank value as none', async () => {
+    expect((await create({})).body.event.imageUrl).toBeNull();
+    expect((await create({ code: 'BLANK', imageUrl: '   ' })).body.event.imageUrl).toBeNull();
+  });
+
+  it.each(['https://images.example/photo.jpg', 'http://images.example/photo.jpg', '/events/quartet.svg'])(
+    'stores and returns %s',
+    async (imageUrl) => {
+      const res = await create({ imageUrl });
+
+      expect(res.status).toBe(201);
+      expect(res.body.event.imageUrl).toBe(imageUrl);
+      const read = await api().get(`/api/events/${res.body.event.id}`).set(bearer(admin));
+      expect(read.body.event.imageUrl).toBe(imageUrl);
+    },
+  );
+
+  it.each([
+    ['a script URL', 'javascript:alert(1)'],
+    ['an inline data URL', 'data:image/svg+xml;base64,AAAA'],
+    ['a protocol-relative URL', '//evil.example/x.png'],
+    ['an FTP URL', 'ftp://files.example/x.png'],
+    ['text that is not a URL', 'not a url'],
+    ['a URL containing spaces', 'https://images.example/my photo.png'],
+    ['a URL that is too long', `https://images.example/${'a'.repeat(2100)}`],
+  ])('rejects %s', async (_label, imageUrl) => {
+    const res = await create({ imageUrl });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error.fields.imageUrl).toBeDefined();
+  });
+
+  it('can set and clear the image when updating', async () => {
+    const { id } = (await create({})).body.event;
+
+    expect((await put(id, { imageUrl: '/events/jazz.svg' })).body.event.imageUrl).toBe('/events/jazz.svg');
+    expect((await put(id, { imageUrl: null })).body.event.imageUrl).toBeNull();
+    expect((await put(id, { imageUrl: 'javascript:alert(1)' })).status).toBe(400);
+  });
+});
