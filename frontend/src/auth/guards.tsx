@@ -11,5 +11,7 @@ export function RequireAuth() {
 
 export function RequireAdmin() {
   const { user } = useAuth();
-  return user?.role === 'ADMIN' ? <Outlet /> : <Navigate to="/" replace />;
+  const location = useLocation();
+  if (!user) return <Navigate to="/admin/login" replace state={{ from: location.pathname }} />;
+  return user.role === 'ADMIN' ? <Outlet /> : <Navigate to="/" replace />;
 }

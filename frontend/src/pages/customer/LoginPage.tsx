@@ -7,7 +7,7 @@ import { Alert } from '../../components/ui/Feedback';
 import { PasswordField, TextField } from '../../components/ui/Field';
 import { button } from '../../components/ui/styles';
 
-export function LoginPage() {
+export function LoginPage({ admin = false }: { admin?: boolean }) {
   const { user, signIn } = useAuth();
   const location = useLocation();
   const [form, setForm] = useState({ email: '', password: '' });
@@ -32,7 +32,14 @@ export function LoginPage() {
     if (problems.email || problems.password) return;
     setBusy(true);
     try {
-      signIn(await authApi.login(form));
+      const session = await authApi.login(form);
+      if (admin && session.user.role !== 'ADMIN') {
+        // Not signed in: a customer must not be left logged in by the administrator page.
+        setFailure('This account does not have administrator access. Use the customer login instead.');
+        setBusy(false);
+        return;
+      }
+      signIn(session);
     } catch (error) {
       setFailure((error as Error).message);
       setBusy(false);
@@ -40,16 +47,27 @@ export function LoginPage() {
   }
 
   return (
-    <AuthLayout title="Welcome back" intro="Sign in to manage your bookings and reserve tickets." width="max-w-[440px]">
+    <AuthLayout
+      title={admin ? 'Administrator login' : 'Welcome back'}
+      intro={admin ? 'Sign in with an administrator account to manage events, seats and bookings.' : 'Sign in to manage your bookings and reserve tickets.'}
+      width="max-w-[440px]"
+    >
       {failure && <Alert tone="error">{failure}</Alert>}
       <form onSubmit={submit} noValidate className="flex flex-col gap-md">
         <TextField label="Email address" type="email" autoComplete="email" placeholder="clara.vance@meadowmail.org" value={form.email} error={errors.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
         <PasswordField label="Password" autoComplete="current-password" placeholder="Enter your password" value={form.password} error={errors.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
         <button type="submit" disabled={busy} className={button('primary', 'xl', 'mt-xs w-full')}>{busy ? 'Signing in...' : 'Login'}</button>
       </form>
-      <p className="border-t border-border pt-md text-center text-body-md text-text-secondary">
-        New to Evently? <Link to="/register" className="ml-xs font-label text-primary hover:underline">Create an account</Link>
-      </p>
+      <div className="flex flex-col gap-xs border-t border-border pt-md text-center text-body-md text-text-secondary">
+        {admin ? (
+          <p>Not an administrator? <Link to="/login" className="ml-xs font-label text-primary hover:underline">Customer login</Link></p>
+        ) : (
+          <>
+            <p>New to Evently? <Link to="/register" className="ml-xs font-label text-primary hover:underline">Create an account</Link></p>
+            <p>Event organizer? <Link to="/admin/login" className="ml-xs font-label text-primary hover:underline">Admin access</Link></p>
+          </>
+        )}
+      </div>
     </AuthLayout>
   );
 }

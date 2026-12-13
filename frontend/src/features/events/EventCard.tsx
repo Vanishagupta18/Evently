@@ -20,7 +20,7 @@ export function EventCard({ event }: { event: EventItem }) {
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-lg border border-border bg-surface">
       <Link to={`/events/${event.id}`} tabIndex={-1} aria-hidden="true" className="block aspect-[16/10] w-full overflow-hidden bg-surface-muted">
-        <CoverImage src={event.imageUrl} alt="" />
+        <CoverImage src={event.imageUrl} alt="" category={event.category} />
       </Link>
       <div className="flex flex-1 flex-col gap-md p-lg">
         <header className="flex flex-col gap-xs">

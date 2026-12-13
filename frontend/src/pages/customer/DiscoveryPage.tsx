@@ -11,7 +11,7 @@ import { plural } from '../../lib/format';
 import { useAsync } from '../../lib/useAsync';
 
 // Remote image from the Stitch export.
-const HERO_IMAGE = 'https://lh3.googleusercontent.com/aida/ALJJyrAsE3CktX8rUptRIZAdvpVyqD43m1q6YGgTRzyk4o-At5j_c4Z7D1DoFWUwSKMpJOZnaPOMYN-msZmELuN4uzihhQyo3EVWE4kNN0nhfrb4VCPsBHGRRcvXuC-O0J84YMiDTZpcPDYiqpJG9DLELYJV4yYQDpd0nt-fefvW5qA-n3rPJEBahVxDjyyYnBSqHlMm3-tNaZ8nvqEz2lbyIqOePsYmfGzLTxOuVXJawVDuQaJ3FL64oB4';
+const HERO_IMAGE = '/events/hero-courtyard.svg';
 
 /** Waits for typing to pause before asking the server. */
 function useDebounced<T>(value: T, delay = 300) {
@@ -50,7 +50,7 @@ export function DiscoveryPage() {
           </div>
           <div className="lg:col-span-5">
             <div className="aspect-[16/10] overflow-hidden rounded-lg border border-border bg-surface-muted">
-              <CoverImage src={HERO_IMAGE} alt="Guests gathered at an intimate outdoor courtyard concert at golden hour" />
+              <CoverImage src={HERO_IMAGE} alt="Illustration of guests gathered at an outdoor courtyard concert at golden hour" category="Live events" />
             </div>
           </div>
         </div>

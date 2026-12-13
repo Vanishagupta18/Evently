@@ -17,3 +17,16 @@ export function eventStatus(event: EventItem) {
   if (event.seatsAvailable <= LOW_SEATS) return { label: 'Low Seats', tone: 'warning' as const };
   return { label: 'Open', tone: 'success' as const };
 }
+
+/** Material Symbols icon that stands in for a category when an event has no picture. */
+export function categoryIcon(category: string) {
+  const c = category.toLowerCase();
+  if (/music|concert|jazz|live/.test(c)) return 'music_note';
+  if (/craft|workshop|art\b|paint|pottery/.test(c)) return 'palette';
+  if (/food|drink|dining|supper|culinary/.test(c)) return 'restaurant';
+  if (/architect|design|tour/.test(c)) return 'apartment';
+  if (/sport|fitness/.test(c)) return 'sports_soccer';
+  if (/theat|comedy|film/.test(c)) return 'theater_comedy';
+  if (/conference|talk|summit|business/.test(c)) return 'groups';
+  return 'event';
+}

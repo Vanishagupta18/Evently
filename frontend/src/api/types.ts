@@ -28,7 +28,7 @@ export interface EventItem {
 
 export type EventPayload = Pick<
   EventItem,
-  'code' | 'name' | 'venue' | 'category' | 'description' | 'startsAt' | 'timezone' | 'price' | 'capacity'
+  'code' | 'name' | 'venue' | 'category' | 'description' | 'startsAt' | 'timezone' | 'price' | 'capacity' | 'imageUrl'
 >;
 
 export type SearchFilters = Partial<Record<'q' | 'category' | 'from' | 'to' | 'minPrice' | 'maxPrice', string>>;

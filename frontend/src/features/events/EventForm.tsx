@@ -31,6 +31,7 @@ function initialValues(event?: EventItem) {
     price: event ? String(event.price) : '',
     capacity: event ? String(event.capacity) : '',
     description: event?.description ?? '',
+    imageUrl: event?.imageUrl ?? '',
   };
 }
 
@@ -45,7 +46,16 @@ function check(values: Values): Errors {
   }
   if (!values.price || !(Number(values.price) >= 0)) errors.price = 'Enter a valid ticket price.';
   if (!values.capacity || !Number.isInteger(Number(values.capacity)) || Number(values.capacity) < 0) errors.capacity = 'Enter a whole number of seats.';
+  const image = values.imageUrl.trim();
+  if (image && !isImageUrl(image)) errors.imageUrl = 'Image URL must start with https://, http:// or /';
   return errors;
+}
+
+/** Same rule as the API: an http(s) address, or a path on this website. */
+function isImageUrl(value: string) {
+  if (/\s/.test(value)) return false;
+  if (value.startsWith('/')) return !value.startsWith('//');
+  return /^https?:\/\/[^/]+/i.test(value);
 }
 
 export function EventForm({ initial, submitLabel, successMessage, header, extraAction, onSubmit }: Props) {
@@ -73,10 +83,10 @@ export function EventForm({ initial, submitLabel, successMessage, header, extraA
     setMessage(undefined);
     if (Object.keys(problems).length) return;
 
-    const { date, time, price, capacity, ...rest } = values;
+    const { date, time, price, capacity, imageUrl, ...rest } = values;
     setBusy(true);
     try {
-      await onSubmit({ ...rest, startsAt: zonedToUtc(date, time, values.timezone), price: Number(price), capacity: Number(capacity) });
+      await onSubmit({ ...rest, imageUrl: imageUrl.trim() || null, startsAt: zonedToUtc(date, time, values.timezone), price: Number(price), capacity: Number(capacity) });
       if (successMessage) setMessage({ tone: 'success', text: successMessage });
     } catch (caught) {
       const error = caught as ApiError;
@@ -111,6 +121,7 @@ export function EventForm({ initial, submitLabel, successMessage, header, extraA
         <TextField mark label="Ticket Price ($)" type="number" min={0} step="0.01" placeholder="48.00" {...bind('price')} />
         <TextField mark label="Total Available Seats" type="number" min={booked} placeholder="120" hint={booked ? `${booked} already booked.` : undefined} {...bind('capacity')} />
       </div>
+      <TextField label="Image URL (optional)" placeholder="https://… or /events/my-image.jpg" hint="A picture for the event card. Leave blank to use a category illustration." {...bind('imageUrl')} />
       <TextArea label="Event Description" rows={4} placeholder="Describe what guests can expect, doors open time, and any special notes..." {...bind('description')} />
 
       {message && <Alert tone={message.tone}>{message.text}</Alert>}

@@ -4,13 +4,16 @@ import { eventsApi } from '../../api/endpoints';
 import { CoverImage } from '../../components/ui/CoverImage';
 import { Alert, Badge, Skeleton } from '../../components/ui/Feedback';
 import { Icon } from '../../components/ui/Icon';
+import { useAuth } from '../../auth/AuthContext';
 import { BookingPanel } from '../../features/events/BookingPanel';
+import { LoginToBook } from '../../features/events/LoginToBook';
 import { eventStatus, hasStarted } from '../../lib/events';
 import { eventDateTime, plural } from '../../lib/format';
 import { useAsync } from '../../lib/useAsync';
 
 export function EventDetailsPage() {
   const { id = '' } = useParams();
+  const { user } = useAuth();
   const { hash } = useLocation();
   const navigate = useNavigate();
   const { data: event, error, reload } = useAsync(() => eventsApi.get(id), [id]);
@@ -51,7 +54,7 @@ export function EventDetailsPage() {
         <div className="grid grid-cols-1 items-start gap-xl lg:grid-cols-12">
           <div className="flex flex-col gap-lg lg:col-span-7">
             <div className="aspect-[16/9] overflow-hidden rounded-lg border border-border bg-surface-muted">
-              <CoverImage src={event.imageUrl} alt={event.name} />
+              <CoverImage src={event.imageUrl} alt={event.name} category={event.category} />
             </div>
             <div className="flex flex-col gap-md">
               <div className="flex flex-wrap items-center gap-sm">
@@ -74,7 +77,7 @@ export function EventDetailsPage() {
             </div>
           </div>
           <aside className="lg:col-span-5">
-            <BookingPanel key={event.id} event={event} onBook={book} />
+            {user ? <BookingPanel key={event.id} event={event} onBook={book} /> : <LoginToBook event={event} />}
           </aside>
         </div>
       )}

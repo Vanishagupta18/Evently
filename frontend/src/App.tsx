@@ -26,24 +26,26 @@ export function App() {
   return (
     <Routes>
       <Route path="/login" element={<LoginPage />} />
+      <Route path="/admin/login" element={<LoginPage admin />} />
       <Route path="/register" element={<RegisterPage />} />
-      <Route element={<RequireAuth />}>
-        <Route element={<CustomerLayout />}>
-          <Route path="/" element={<DiscoveryPage />} />
-          <Route path="/events/:id" element={<EventDetailsPage />} />
+      <Route element={<CustomerLayout />}>
+        {/* Visitors can browse. Booking and bookings need an account. */}
+        <Route path="/" element={<DiscoveryPage />} />
+        <Route path="/events/:id" element={<EventDetailsPage />} />
+        <Route element={<RequireAuth />}>
           <Route path="/bookings" element={<MyBookingsPage />} />
           <Route path="/bookings/:id/confirmation" element={<ConfirmationPage />} />
-          <Route path="*" element={<NotFoundPage />} />
         </Route>
-        <Route element={<RequireAdmin />}>
-          <Route path="/admin" element={<AdminLayout />}>
-            <Route index element={<OverviewPage />} />
-            <Route path="events" element={<ManageEventsPage />} />
-            <Route path="events/new" element={<AddEventPage />} />
-            <Route path="events/:id/edit" element={<EditEventPage />} />
-            <Route path="events/:id/seats" element={<AddSeatsPage />} />
-            <Route path="bookings" element={<AdminBookingsPage />} />
-          </Route>
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+      <Route element={<RequireAdmin />}>
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<OverviewPage />} />
+          <Route path="events" element={<ManageEventsPage />} />
+          <Route path="events/new" element={<AddEventPage />} />
+          <Route path="events/:id/edit" element={<EditEventPage />} />
+          <Route path="events/:id/seats" element={<AddSeatsPage />} />
+          <Route path="bookings" element={<AdminBookingsPage />} />
         </Route>
       </Route>
     </Routes>

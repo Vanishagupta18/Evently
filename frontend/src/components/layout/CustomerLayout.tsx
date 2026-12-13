@@ -7,8 +7,8 @@ import { Logo } from './Logo';
 import { UserChip } from './UserChip';
 
 const links = [
-  { to: '/', label: 'Explore Events' },
-  { to: '/bookings', label: 'My Bookings' },
+  { to: '/', label: 'Explore Events', needsLogin: false },
+  { to: '/bookings', label: 'My Bookings', needsLogin: true },
 ];
 
 export function CustomerLayout() {
@@ -16,6 +16,7 @@ export function CustomerLayout() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   const isAdmin = user?.role === 'ADMIN';
+  const visible = links.filter((link) => user || !link.needsLogin);
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
@@ -26,7 +27,7 @@ export function CustomerLayout() {
         <div className="mx-auto flex h-[68px] max-w-[1200px] items-center justify-between gap-md px-md md:px-lg">
           <Logo />
           <nav aria-label="Primary" className="hidden items-center gap-lg md:flex">
-            {links.map(({ to, label }) => (
+            {visible.map(({ to, label }) => (
               <NavLink key={to} to={to} end className={({ isActive }) =>
                 `font-label text-label-lg ${isActive ? 'border-b-2 border-primary py-xs text-primary' : 'text-text-secondary hover:text-on-surface'}`}>
                 {label}
@@ -41,6 +42,9 @@ export function CustomerLayout() {
             )}
             {user ? <UserChip logout /> : (
               <>
+                <Link to="/admin/login" className="mr-xs inline-flex items-center gap-xs font-label text-label-lg text-text-secondary hover:text-on-surface">
+                  <Icon name="admin_panel_settings" className="text-[18px]" /><span>Admin Access</span>
+                </Link>
                 <Link to="/login" className={button('secondary')}>Login</Link>
                 <Link to="/register" className={button('primary')}>Register</Link>
               </>
@@ -52,8 +56,8 @@ export function CustomerLayout() {
           </button>
         </div>
         {open && (
-          <div className="flex flex-col gap-sm border-t border-border bg-surface p-md md:hidden">
-            {links.map(({ to, label }) => (
+          <nav aria-label="Mobile" className="flex flex-col gap-sm border-t border-border bg-surface p-md md:hidden">
+            {visible.map(({ to, label }) => (
               <NavLink key={to} to={to} end className={({ isActive }) =>
                 `rounded p-sm font-label text-label-lg ${isActive ? 'bg-surface-muted text-primary' : 'text-on-surface'}`}>
                 {label}
@@ -64,8 +68,16 @@ export function CustomerLayout() {
                 <Icon name="dashboard" className="text-[18px]" /><span>Admin Dashboard</span>
               </Link>
             )}
-            {user && <button type="button" onClick={signOut} className={button('secondary')}>Logout</button>}
-          </div>
+            {user ? <button type="button" onClick={signOut} className={button('secondary')}>Logout</button> : (
+              <>
+                <Link to="/login" className={button('secondary')}>Login</Link>
+                <Link to="/register" className={button('primary')}>Register</Link>
+                <Link to="/admin/login" className="flex items-center justify-center gap-xs rounded p-sm font-label text-label-lg text-text-secondary hover:text-on-surface">
+                  <Icon name="admin_panel_settings" className="text-[18px]" /><span>Admin Access</span>
+                </Link>
+              </>
+            )}
+          </nav>
         )}
       </header>
 
@@ -80,8 +92,9 @@ export function CustomerLayout() {
             <span className="text-body-sm text-text-secondary">Discover events. Make memories.</span>
           </div>
           <div className="flex flex-wrap items-center gap-lg text-body-sm text-text-secondary">
-            {links.map(({ to, label }) => <Link key={to} to={to} className="hover:text-on-surface">{label}</Link>)}
+            {visible.map(({ to, label }) => <Link key={to} to={to} className="hover:text-on-surface">{label}</Link>)}
             {isAdmin && <Link to="/admin" className="hover:text-on-surface">Admin Dashboard</Link>}
+            {!user && <Link to="/admin/login" className="hover:text-on-surface">Admin Access</Link>}
             <span>© {new Date().getFullYear()} Evently</span>
           </div>
         </div>

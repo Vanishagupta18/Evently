@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Link, Navigate } from 'react-router';
+import { Link, Navigate, useLocation } from 'react-router';
 import type { ApiError } from '../../api/client';
 import { authApi } from '../../api/endpoints';
 import { useAuth } from '../../auth/AuthContext';
@@ -12,12 +12,13 @@ const empty = { name: '', email: '', password: '', confirm: '' };
 
 export function RegisterPage() {
   const { user, signIn } = useAuth();
+  const from = (useLocation().state as { from?: string } | null)?.from;
   const [form, setForm] = useState(empty);
   const [errors, setErrors] = useState<Partial<typeof empty>>({});
   const [failure, setFailure] = useState('');
   const [busy, setBusy] = useState(false);
 
-  if (user) return <Navigate to="/" replace />;
+  if (user) return <Navigate to={from ?? '/'} replace />;
 
   const bind = (field: keyof typeof empty) => ({
     value: form[field],
@@ -57,9 +58,10 @@ export function RegisterPage() {
         <PasswordField label="Confirm password" autoComplete="new-password" placeholder="Re-enter your password" {...bind('confirm')} />
         <button type="submit" disabled={busy} className={button('primary', 'xl', 'mt-xs w-full')}>{busy ? 'Creating account...' : 'Create Account'}</button>
       </form>
-      <p className="border-t border-border pt-md text-center text-body-md text-text-secondary">
-        Already have an account? <Link to="/login" className="ml-xs font-label text-primary hover:underline">Login</Link>
-      </p>
+      <div className="flex flex-col gap-xs border-t border-border pt-md text-center text-body-md text-text-secondary">
+        <p>Already have an account? <Link to="/login" state={from ? { from } : undefined} className="ml-xs font-label text-primary hover:underline">Login</Link></p>
+        <p>Event organizer? <Link to="/admin/login" className="ml-xs font-label text-primary hover:underline">Admin access</Link></p>
+      </div>
     </AuthLayout>
   );
 }
