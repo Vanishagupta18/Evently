@@ -2,7 +2,7 @@
 
 ```powershell
 docker compose up -d
-cd backend; npm ci; npm test          # 130 integration tests on a real PostgreSQL (evently_test)
+cd backend; npm ci; npm test          # 148 integration tests on a real PostgreSQL (evently_test)
 cd ..\frontend; npm ci; npm test      # 77 component and logic tests
 ```
 

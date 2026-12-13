@@ -22,24 +22,53 @@ on the end of it.
 - Health check path: `/health` (returns `200 {"status":"ok","database":"up"}`, or `503` if the database is down)
 - `GET /` returns a small JSON description, so a person who opens the API address can tell what it is.
 
-## 3. Create the tables and the demo administrator
+## 3. Create the tables, the demo reviewer administrator and sample events
 
-Run these once from your own computer, pointing at the managed database. In PowerShell:
+The reviewer gets a dedicated administrator account, separate from your own. It is created by the seed script
+from two settings, `DEMO_ADMIN_EMAIL` and `DEMO_ADMIN_PASSWORD`.
+
+**Changing environment variables in Render does not create or update any account.** The running API never reads
+these two settings. Only `npm run db:seed` does, and it writes to whichever database it is pointed at. So run the
+seed yourself against the deployed database:
+
+1. In Render, open your PostgreSQL database and copy the **External Database URL** (the Internal URL only works
+   from inside Render, and fails from your computer with `P1001 ... dpg-...`).
+2. In PowerShell, from the repository root:
 
 ```powershell
 cd backend
-$env:DATABASE_URL = "<managed database connection string>"
-$env:ADMIN_EMAIL = "demo-admin@evently.example"
-$env:ADMIN_PASSWORD = "<a dedicated demo password, 8+ characters>"
-npx prisma migrate deploy      # creates the tables
-npm run db:seed                # creates the administrator and six sample events
-Remove-Item Env:DATABASE_URL, Env:ADMIN_EMAIL, Env:ADMIN_PASSWORD
+$env:DATABASE_URL = "<External Database URL from Render>"
+$env:ADMIN_EMAIL = "<your own administrator email>"      # your existing account; its password is not changed
+$env:ADMIN_PASSWORD = "<your own administrator password>" # only used if that account does not exist yet
+$env:DEMO_ADMIN_EMAIL = "demo-admin@evently.example"
+$env:DEMO_ADMIN_PASSWORD = "<a new password used only for the reviewer, 8 to 72 characters>"
+npx prisma migrate deploy      # no-op if the tables already exist
+npm run db:seed
+Remove-Item Env:DATABASE_URL, Env:ADMIN_EMAIL, Env:ADMIN_PASSWORD, Env:DEMO_ADMIN_EMAIL, Env:DEMO_ADMIN_PASSWORD
 ```
+
+Expected output includes one of `Demo administrator created`, `Demo administrator password updated` or
+`Demo administrator already up to date`, then `Seed complete`. The password is never printed.
+
+What the seed does with the demo account (and nothing else):
+
+- **Missing:** creates it with the ADMIN role and a bcrypt hash (same hashing as registration).
+- **Exists, password differs:** replaces only its password hash. To change the reviewer password later, run the
+  seed again with the new value.
+- **Exists, same password:** changes nothing.
+- **The email belongs to a customer, or equals `ADMIN_EMAIL`:** stops with an error and changes nothing.
+- Your own administrator and all customers are never modified. The seed only sets the ADMIN role on your
+  existing `ADMIN_EMAIL` account, as before.
+- Set both `DEMO_ADMIN_*` values or neither. With neither set the seed skips the reviewer account.
+
+Storing the two values in Render (optional): Environment tab of the **API web service**, add `DEMO_ADMIN_EMAIL`
+and `DEMO_ADMIN_PASSWORD`, then save. This only matters if you run `npm run db:seed` inside a Render shell
+(which needs a plan that offers shell access). It does not apply the change by itself. Either way, test the login
+yourself before giving the password to anyone.
 
 - Use a password that is **only** for this demo, never a personal password, and give it to reviewers separately
   from the repository.
-- The seed is safe to repeat. It never changes an existing administrator's password.
-- Registration on the website always creates a customer. Only this seeded account is an administrator.
+- Registration on the website always creates a customer. Only seeded accounts are administrators.
 - The seed needs the development dependencies (it uses `tsx`), which is why it runs from your computer or from a
   host shell where `npm ci` has been run without `--omit=dev`.
 

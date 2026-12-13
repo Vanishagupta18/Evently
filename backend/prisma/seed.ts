@@ -2,6 +2,7 @@ import 'dotenv/config';
 import bcrypt from 'bcryptjs';
 import { createDb } from '../src/db/client.js';
 import { HASH_ROUNDS } from '../src/modules/auth/auth.service.js';
+import { readDemoAdminConfig, seedDemoAdmin } from './seed-demo-admin.js';
 import { sampleEvents } from './seed-events.js';
 
 /** Creates the first administrator and sample events. Safe to run more than once. */
@@ -12,6 +13,9 @@ async function main() {
     throw new Error('Set DATABASE_URL, ADMIN_EMAIL and ADMIN_PASSWORD (at least 8 characters) in .env');
   }
 
+  // Validate the optional reviewer account before touching the database.
+  const demoAdmin = readDemoAdminConfig(process.env);
+
   const db = createDb(DATABASE_URL);
   try {
     const admin = await db.user.upsert({
@@ -19,6 +23,9 @@ async function main() {
       update: { role: 'ADMIN' },
       create: { email, name: 'Evently Admin', role: 'ADMIN', passwordHash: await bcrypt.hash(ADMIN_PASSWORD, HASH_ROUNDS) },
     });
+
+    // A dedicated reviewer administrator, separate from the owner's account above.
+    if (demoAdmin) await seedDemoAdmin(db, { ...demoAdmin, protectedEmails: [email] });
 
     for (const { daysAhead, utcTime, sold, ...event } of sampleEvents) {
       const existing = await db.event.findUnique({ where: { code: event.code } });
