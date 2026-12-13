@@ -1,95 +1,158 @@
-# Reviewing Evently
+# Evently — Event Ticket Booking Platform
 
-| | |
-| --- | --- |
-| **Live application** | _Not deployed yet. The URL will be added here: `https://<website-url>`_ |
-| **API** | _`https://<api-url>/`, with `/health` for a status check._ Locally: http://localhost:4000 |
-| **Administrator dashboard** | `<website-url>/admin`. Locally: http://localhost:5173/admin. Direct login page: `/admin/login` |
-| **Demo administrator email** | `demo-admin@evently.example` (the `ADMIN_EMAIL` used when seeding the demo database) |
-| **Demo administrator password** | Set as `ADMIN_PASSWORD` when seeding the demo database. It is a dedicated password for this demo only and is shared with reviewers separately, never committed. |
+**Live Demo:** https://evently-frontend-swart.vercel.app/  
+**Backend API:** https://evently-backend-pt3i.onrender.com/  
+**GitHub Repository:** https://github.com/Vanishagupta18/Evently
 
-**How to look around**
+Evently is a full-stack event ticket booking application where users can discover events, book tickets, and manage their bookings. Administrators can manage events, monitor bookings, and manage seat availability.
 
-1. Open the website. Events can be browsed without an account.
-2. **Customer:** choose **Register**, create an account with any email and a password of 8 or more characters,
-   then book tickets, open **My Bookings** and cancel a booking.
-3. **Administrator:** choose **Admin Access** in the header (or go to `/admin/login`) and sign in with the demo
-   administrator. When signed in as an administrator, an **Admin Dashboard** button appears in the header.
+## Live Application
 
-**What a customer can do:** browse and search upcoming events (filter by category, dates and price), read event
-details, book tickets, see a booking reference, view their bookings and cancel a booking before the event starts.
+### Customer Access
+1. Open the [Evently website](https://evently-frontend-swart.vercel.app/).
+2. Browse available events without logging in.
+3. Register for an account or log in.
+4. View event details and book tickets.
+5. Visit **My Bookings** to view or cancel bookings.
 
-**What an administrator can do:** see overview figures (events, upcoming events, bookings, tickets sold, available
-seats), search, filter, sort and page through events, create, edit and delete events, add seats, and view all bookings.
+### Administrator Access
+Open the [Admin Login Page](https://evently-frontend-swart.vercel.app/admin/login).
 
-**Access rules:** registering never creates an administrator, so the seeded administrator account is required to
-see the admin area. Every administrator action is also checked on the server, so opening an admin address without
-an administrator login does not work. The demo environment should hold no sensitive data.
+Use the dedicated demo administrator credentials below:
+
+- **Email:** `demo-admin@evently.example`
+- **Password:** `ADD YOUR NEW DEMO PASSWORD HERE`
+
+After logging in, you can access the Admin Dashboard.
+
+*Note: These credentials must belong to a dedicated demo account created in the deployed database. Do not use personal credentials.*
+
+## Features
+
+### Customer
+- Browse and search events.
+- Filter events by category, date, and price.
+- View event details and available seats.
+- Register and log in securely.
+- Book tickets and receive a booking reference.
+- View booking history.
+- Cancel bookings before an event starts.
+
+### Administrator
+- View dashboard statistics.
+- Create, edit, and delete events.
+- Add seats to existing events.
+- Search, filter, sort, and paginate event listings.
+- View and manage event bookings.
+- Access protected administrator routes.
+
+## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React.js, TypeScript, Vite |
+| Backend | Node.js, Express.js, TypeScript |
+| Database | PostgreSQL |
+| ORM | Prisma |
+| Authentication | JWT, bcryptjs |
+| Testing | Vitest, Playwright |
+| Deployment | Vercel, Render |
+
+## Run Locally
+
+### Prerequisites
+- Node.js 22.12 or later
+- Docker Desktop
+- Git
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Vanishagupta18/Evently.git
+cd Evently
+```
+
+### 2. Start PostgreSQL
+
+```bash
+docker compose up -d
+```
+
+### 3. Configure and start the backend
+
+```bash
+cd backend
+copy .env.example .env
+```
+
+Add your database URL, JWT secret, admin email, and admin password to `backend/.env`.
+
+Then run:
+
+```bash
+npm ci
+npx prisma migrate deploy
+npm run db:seed
+npm run dev
+```
+
+Backend runs at `http://localhost:4000`.
+
+### 4. Start the frontend
+
+Open a second terminal:
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Frontend runs at `http://localhost:5173`.
+
+## Testing
+
+Run backend tests:
+
+```bash
+cd backend
+npm test
+```
+
+Run frontend tests:
+
+```bash
+cd frontend
+npm test
+```
+
+Additional testing information is available in `docs/TESTING.md`.
+
+## Project Structure
+
+```text
+Evently/
+├── backend/
+│   ├── prisma/
+│   ├── src/
+│   └── tests/
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   └── tests/
+├── docs/
+└── README.md
+```
+
+## API
+
+- API Base URL: https://evently-backend-pt3i.onrender.com/
+- Health Check: https://evently-backend-pt3i.onrender.com/health
+
+## AI Usage
+
+AI assistance was used during development for implementation support, debugging, and documentation. The project code, tests, and final behavior were reviewed during development. Relevant AI interaction records are provided separately in the `prompts/` directory.
 
 ---
 
-# Evently
-
-Event ticket booking system: React and TypeScript frontend, Express and PostgreSQL backend.
-
-## Run locally (Windows PowerShell)
-
-Requires Node 22.12+ and Docker (or your own PostgreSQL 16).
-
-```powershell
-docker compose up -d
-cd backend
-copy .env.example .env     # then set JWT_SECRET (32+ characters) and ADMIN_PASSWORD
-npm ci
-npx prisma migrate deploy
-npm run db:seed            # first admin and sample events
-npm run dev                # API on http://localhost:4000
-
-# second terminal
-cd frontend
-npm ci
-npm run dev                # app on http://localhost:5173
-```
-
-Sign in as the admin from `.env` (`ADMIN_EMAIL` / `ADMIN_PASSWORD`) for the admin area, or register for a customer account.
-If the `evently_test` database is missing (the Docker volume pre-dates it), run
-`docker compose exec db psql -U evently -c "CREATE DATABASE evently_test"`.
-
-## Admin dashboard
-
-Open `/admin` after signing in as the seeded admin. The sidebar has Overview, Manage Events, Add New Event,
-Bookings and Logout.
-
-- **Overview:** Total Events, Upcoming Events, Total Bookings, Tickets Sold (confirmed bookings only) and
-  Available Seats (upcoming events), all counted from the database. No revenue figures are shown.
-- **Manage Events:** search by name, code or venue; filter by category and status (Open, Low Seats, Sold Out,
-  Started); sort by date, name or price; 10 events per page. Each row has Add Seats, Edit and Delete.
-- **Add and edit events:** validated form; duplicate event codes are rejected. Capacity cannot drop below the
-  tickets already booked.
-- **Delete:** asks for confirmation and is a soft delete. Bookings are kept and the event disappears from
-  discovery.
-- **Add Seats:** whole numbers of 1 or more; concurrent requests are serialised by a row lock.
-- **Access control:** every `/api/admin/*` route and every event-changing route checks the JWT and then the
-  user's role in the database (401 without a token, 403 for customers). The admin pages are also guarded in
-  the browser, but the server is what enforces it.
-- **Admin account:** there is no sign-up for admins. `npm run db:seed` creates the first admin from
-  `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `backend/.env`, which is ignored by Git.
-
-## Troubleshooting on Windows
-
-- **`npm ci` fails with `ERR_SSL_DECRYPTION_FAILED_OR_BAD_RECORD_MAC` or `ERR_SSL_CIPHER_OPERATION_FAILED`:**
-  the connection to the registry is being corrupted, often by antivirus HTTPS scanning, a VPN or a flaky
-  network driver. Certificate checks stay on. Try
-  `$env:NODE_OPTIONS = "--tls-max-v1.2"` in that PowerShell window and repeat `npm ci`; each attempt keeps the
-  packages it already downloaded and verified.
-- **`P1000 Authentication failed` from Prisma while Docker is running:** another PostgreSQL on the machine is
-  using port 5432. Check with `Get-NetTCPConnection -LocalPort 5432 -State Listen`, stop that service
-  (administrator PowerShell, `Stop-Service <name>`), then run `docker compose restart db`.
-
-Tests: see `docs/TESTING.md`. API: `docs/API.md`. Deployment: `docs/DEPLOYMENT.md`.
-
-Notes: no email is sent. Event images in the seed data link to the Stitch export's remote URLs.
-
-## My AI Usage
-
-To be written by the author before submission.
+**Developed as a full-stack event booking project for the Incubyte Software Craftsperson Apprenticeship assessment.**
