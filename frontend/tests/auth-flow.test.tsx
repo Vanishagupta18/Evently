@@ -10,7 +10,7 @@ const at = (path: string) =>
   render(<MemoryRouter initialEntries={[path]}><AuthProvider><App /></AuthProvider></MemoryRouter>);
 
 describe('authentication flow', () => {
-  it.each(['/', '/bookings', '/events/1', '/admin'])('sends a visitor at %s to log in', async (path) => {
+  it.each(['/bookings', '/bookings/1/confirmation'])('sends a visitor at %s to log in', async (path) => {
     at(path);
     expect(await screen.findByRole('heading', { name: 'Welcome back' })).toBeInTheDocument();
   });

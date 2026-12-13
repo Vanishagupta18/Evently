@@ -39,3 +39,18 @@ describe('header for administrators', () => {
     expect(header.queryByRole('link', { name: 'Admin Dashboard' })).not.toBeInTheDocument();
   });
 });
+
+describe('My Bookings link', () => {
+  it('is hidden from visitors, who have no bookings to show', async () => {
+    openHome();
+    const header = within((await screen.findAllByRole('banner'))[0]);
+    expect(header.queryByRole('link', { name: 'My Bookings' })).not.toBeInTheDocument();
+  });
+
+  it('is shown to customers', async () => {
+    signIn('CUSTOMER');
+    openHome();
+    const header = within((await screen.findAllByRole('banner'))[0]);
+    expect(header.getByRole('link', { name: 'My Bookings' })).toBeInTheDocument();
+  });
+});
