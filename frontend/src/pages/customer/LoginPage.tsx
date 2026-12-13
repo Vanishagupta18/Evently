@@ -7,6 +7,17 @@ import { Alert } from '../../components/ui/Feedback';
 import { PasswordField, TextField } from '../../components/ui/Field';
 import { button } from '../../components/ui/styles';
 
+/**
+ * Public reviewer credentials, shown on the administrator login page only. They come from build-time settings
+ * (VITE_DEMO_ADMIN_EMAIL and VITE_DEMO_ADMIN_PASSWORD), so they are not stored in the repository, and the box
+ * is hidden unless both are set. Use a password that exists only for the demo account.
+ */
+function demoCredentials() {
+  const email = import.meta.env.VITE_DEMO_ADMIN_EMAIL?.trim();
+  const password = import.meta.env.VITE_DEMO_ADMIN_PASSWORD;
+  return email && password ? { email, password } : null;
+}
+
 export function LoginPage({ admin = false }: { admin?: boolean }) {
   const { user, signIn } = useAuth();
   const location = useLocation();
@@ -14,6 +25,7 @@ export function LoginPage({ admin = false }: { admin?: boolean }) {
   const [errors, setErrors] = useState<Partial<typeof form>>({});
   const [failure, setFailure] = useState('');
   const [busy, setBusy] = useState(false);
+  const demo = admin ? demoCredentials() : null;
 
   // Runs after signing in too: return to the requested page, or the role's home.
   if (user) {
@@ -52,6 +64,16 @@ export function LoginPage({ admin = false }: { admin?: boolean }) {
       intro={admin ? 'Sign in with an administrator account to manage events, seats and bookings.' : 'Sign in to manage your bookings and reserve tickets.'}
       width="max-w-[440px]"
     >
+      {demo && (
+        <section aria-label="Reviewer demo access" className="rounded-lg border border-border bg-surface-muted p-md text-body-md text-text-secondary">
+          <p className="font-label text-on-surface">Reviewer demo access</p>
+          <p>Email: <span className="font-mono">{demo.email}</span></p>
+          <p>Password: <span className="font-mono">{demo.password}</span></p>
+          <button type="button" onClick={() => { setForm(demo); setErrors({}); setFailure(''); }} className={button('secondary', 'md', 'mt-sm')}>
+            Fill in demo credentials
+          </button>
+        </section>
+      )}
       {failure && <Alert tone="error">{failure}</Alert>}
       <form onSubmit={submit} noValidate className="flex flex-col gap-md">
         <TextField label="Email address" type="email" autoComplete="email" placeholder="clara.vance@meadowmail.org" value={form.email} error={errors.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
